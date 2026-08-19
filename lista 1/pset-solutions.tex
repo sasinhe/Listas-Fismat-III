@@ -1,0 +1,129 @@
+% !TEX program = xelatex
+
+\documentclass[answers, reflections]{padajar-pset}
+
+
+% Required document information
+\date         {2026.2}
+\classnum     {FMA 322}
+\classname    {Física Matemática III}
+\assignment   {Lista 1}
+\pdftitle     {FMA 322 - Lista 1}
+
+% \professors, \collaborators, can be
+%		- undefined (and will not be printed)
+%		- have one name (and will be singular)
+% 		- have many names (and will be plural)
+
+\professors   {Ricardo Correa da Silva}
+
+
+\usepackage{lipsum}
+
+\begin{document}
+	\section*{Quando podemos trocar o limite com a integral de Riemman?}
+Seja $a < b$ e suponha que $f_n: [a,b] \longrightarrow \mathbb{R}$ é uma sequência de funções integráveis à Riemann tal que  
+\begin{align}
+f_n(x) \longrightarrow f(x) \quad \text{para todo } x \in [a,b].
+\end{align}
+A partir disso, é tentador afirmar que
+\begin{align}
+\int_{a}^{b} \lim_{ n \to \infty } f_n(x) \, dx = \int_{a}^{b} f(x) \, dx = \lim_{n \to \infty} \int_{a}^{b} f_n(x) \, dx.
+\end{align}
+
+No entanto, isso não é necessariamente verdade. A convergência pontual não é suficiente para garantir que a integral do limite seja igual ao limite das integrais. Nesta lista de exercícios, investigaremos por que essa troca não é automática e determinaremos condições adicionais sob as quais ela se torna válida.
+
+Para formalizar a integrabilidade, recordemos a construção via \textbf{somas e integrais de Darboux}. Dada uma função limitada $f: [a,b] \to \mathbb{R}$ e uma partição $P = \{x_0, x_1, \dots, x_k\}$ do intervalo $[a,b]$, definimos em cada subintervalo $[x_{i-1}, x_i]$:
+\begin{itemize}
+    \item $M_i(f) = \sup \{f(x) \mid x \in [x_{i-1}, x_i]\}$
+    \item $m_i(f) = \inf \{f(x) \mid x \in [x_{i-1}, x_i]\}$
+\end{itemize}
+
+A \textbf{soma superior} $U(f, P)$ e a \textbf{soma inferior} $L(f, P)$ de Darboux associadas à partição $P$ são dadas por:
+\begin{align}
+U(f, P) = \sum_{i=1}^{k} M_i(f) (x_i - x_{i-1}) \quad \text{e} \quad L(f, P) = \sum_{i=1}^{k} m_i(f) (x_i - x_{i-1}).
+\end{align}
+
+Tomando o ínfimo e o supremo sobre todas as possíveis partições $\mathcal{P}$ do intervalo $[a,b]$, obtemos a \textbf{integral superior} e a \textbf{integral inferior} de Darboux, respectivamente:
+\begin{align}
+\overline{\int_{a}^{b}} f(x) \, dx = \inf_{P \in \mathcal{P}} U(f, P) \quad \text{e} \quad \underline{\int_{a}^{b}} f(x) \, dx = \sup_{P \in \mathcal{P}} L(f, P).
+\end{align}
+
+Dizemos que uma função $f: [a,b] \to \mathbb{R}$ é \textbf{integrável à Riemann} se suas integrais superiores e inferiores de Darboux coincidem, isto é:
+\begin{align}
+\overline{\int_{a}^{b}} f(x) \, dx = \underline{\int_{a}^{b}} f(x) \, dx = \int_{a}^{b} f(x) \, dx.
+\end{align}
+
+Nesta lista, assumiremos o seguinte resultado clássico:
+
+\begin{theorem}[Teorema de convergência uniforme de Dini]
+Se $f_n: [a,b] \longrightarrow \mathbb{R}$ é uma sequência \textbf{monótona} de funções contínuas que converge pontualmente para uma função contínua $f: [a,b] \longrightarrow \mathbb{R}$, então a convergência é uniforme. 
+\end{theorem}
+		
+	\begin{questions}
+	\titledquestion{Convergência pontual é suficiente?}[2]
+		Em primeiro lugar, mostremos que a afirmação acima não é verdadeira em geral. Para isso, seja $\mathbb{Q} \cap [0,1] = \{q_1, q_2, q_3, \ldots\}$ uma enumeração dos racionais e considere a sequência de funções $f_n: [0,1] \longrightarrow \mathbb{R}$ definida por
+		\begin{align}
+		f_n(x) = \begin{cases}
+			1, & \text{se } x \in \{q_1, q_2, \ldots, q_n\} \\
+			0, & \text{caso contrário}
+		\end{cases}
+		\end{align}
+
+	\begin{parts}
+		\part Prove que cada $f_n$ é integrável de Riemann e determine a função limite $f(x) = \lim_{n \to \infty} f_n(x)$.
+		\begin{solution}
+			
+		\end{solution}
+		\part Prove que a função limite $f$ não é integrável de Riemann. \textit{Dica: Considere o supremo e o ínfimo de $f$ em intervalos arbitrariamente pequenos.} 
+	\end{parts}
+
+
+
+	\titledquestion{Continuidade também não é suficiente...}[3]
+		O exemplo anterior pode parecer artificial, pois a função limite $f$ não é contínua em nenhum ponto. No entanto, veremos que mesmo se exigirmos a continuidade da função limite, a convergência pontual ainda não é suficiente para garantir a concordância entre a integral do limite e o limite das integrais. Para isso, considere a sequência de funções $f_n: [0,1] \longrightarrow \mathbb{R}$ definida por
+		\begin{align}
+		f_n(x) = \begin{cases}
+			nx, & \text{se } 0 \leq x \leq \frac{1}{n} \\
+			2 - nx, & \text{se } \frac{1}{n} < x \leq \frac{2}{n} \\
+			0, & \text{caso contrário}
+		\end{cases}
+		\end{align}
+		Surpreendentemente, esse exemplo será suficiente para indicar a condição que falta para o nosso resultado valer (você consegue adivinhar qual é só olhando para a expressão acima?).
+	\begin{parts}
+		\part Mostre que cada $f_n$ é contínua, Riemann integrável e que a sequência $f_n$ converge pontualmente para a função limite $f(x) = 0$ (que é contínua!).
+		\part Calcule $\int_{0}^{1} f_n(x) \, dx$ e mostre que $\lim_{n \to \infty} \int_{0}^{1} f_n(x) \, dx \neq = \int_{0}^{1} f(x) \, dx$.
+		\part Inspecione o gráfico de $f_n$. O que acontece com a sequência de funções $f_n$ à medida que $n \to \infty$? O que isso sugere sobre a condição que falta para garantir a troca do limite com a integral?
+	\end{parts}
+\titledquestion{... mas convergência uniforme é!}[2]
+\begin{parts}
+		\part Suponha temporariamente que $f_n \to f$ uniformemente. Mostre que nesse caso, para todo $\epsilon > 0$ existe $N \in \mathbb{N}$ tal que $|f_n(x) - f(x)| < \epsilon$ para todo $x \in [0,1]$ e $n \geq N$.
+		\part Mostre que isso implica que $|\int_{0}^{1} f_n(x) \, dx - \int_{0}^{1} f(x) \, dx| < \epsilon$ para todo $n \geq N$.
+		\begin{reflection}
+			Tire um tempo para refletir sobre a relação entre a convergência uniforme e a condição encontrada no item anterior. Através do teorema de Weierstrass (também chamado de teorema do valor extremo) podemos perceber que a convergência uniforme implica na hipótese que buscamos para garantir o resultado. 
+		\end{reflection}
+
+	\end{parts}
+
+\newpage
+\titledquestion{Teorema da convergência dominada para integrais de Riemann}[3]
+Motivado pelos exemplos anteriores, suponha que exista $M > 0$ tal que $|f_n(x)| \leq M$ para todo $x \in [0,1]$ e todo $n \in \mathbb{N}$. Assuma que $f_n \to f$ pontualmente e que $f$ é integrável de Riemann. Provaremos que nesse caso 
+\begin{align}
+\lim_{ n \to \infty } \int_{0}^{1} f_n(x) \, dx = \int_{0}^{1} \lim_{ n \to \infty } f_n(x) \, dx
+\end{align}
+este resultado é conhecido como \textbf{Teorema da convergência dominada de Arzela}.
+\begin{parts}
+	\part Mostre que para toda função positiva $f: [0,1] \to \mathbb{R}$ e para todo $\epsilon > 0 $ existe uma função contínua $g: [0,1] \to \mathbb{R}$ satisfazendo $0 \leq g(x) \leq f(x)$ para todo $x \in [0,1]$ tal que \begin{align}
+	\underline{\int_{0}^{1}} f(x) \, dx \leq \int_{0}^{1} g(x) \, dx + \epsilon 
+	\end{align}
+	\textit{Dica: Pela definição de integral inferior, existe uma função escada satisfazendo a desigualdade acima.}
+	\part Assuma o seguinte resultado:
+	\begin{lemma}
+	Se $f_n$ é uma sequência decrescente de funções limitadas em $[0,1]$ que converge pontualmente para $0$, então \begin{align}
+	\lim_{n \to \infty} \underline{\int_{0}^{1}} f_n(x) \, dx = 0 
+	\end{align} 
+	\end{lemma}	
+	a partir disso, prove o \textbf{Teorema da convergência dominada de Arzela}. 
+\end{parts}
+\end{questions}
+\end{document}
