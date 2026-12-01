@@ -73,9 +73,37 @@ Se $f_n: [a,b] \longrightarrow \mathbb{R}$ é uma sequência \textbf{monótona} 
 	\begin{parts}
 		\part Prove que cada $f_n$ é integrável de Riemann e determine a função limite $f(x) = \lim_{n \to \infty} f_n(x)$.
 		\begin{solution}
-			
+			Como os irracionais são densos nos reais, sabemos que o ínifimo da função $f_n(x)$ dentro de qualquer partição é dado por 
+			\begin{align}
+			m_i(f_n) = \inf\{f_n(x) | x \in [x_{i-1}, x_i]\} = 0
+			\end{align}
+			Logo, para provar que $f_n$ é integrável de Riemann, basta mostrar que para todo $\epsilon >0$ podemos encontrar uma partição $P$ tal que 
+			\begin{align}
+			U(f_n,P) < \epsilon
+			\end{align}
+			Para tal, tomemos $\delta < \frac{\epsilon}{2n}$ e consideremos o conjunto $\mathcal{S}$ composto pelos intervalos $[q_i - \delta, q_i + \delta] \cap [0,1]$ para $i = 1, 2, \ldots, n$. A partição que buscamos é dada pela união de $\{0,1\}$ com os pontos extremos dos intevalos em $\mathcal{S}$. Tais intevalos se dividem em dois tipos: aqueles que contêm algum $q_i$ e aqueles que não contêm nenhum $q_i$. Para os intervalos do primeiro tipo, temos que $M_i(f_n) = 1$ e o comprimento do intervalo é no máximo $2\delta$. Para os intervalos do segundo tipo, temos que $M_i(f_n) = 0$. Logo, a soma superior de Darboux para essa partição é dada por
+			\begin{align}
+			U(f_n,P) = \sum_{i=1}^{k} M_i(f_n) (x_i - x_{i-1}) \leq 2n\delta < \epsilon
+			\end{align}
+			Portanto, $f_n$ é integrável de Riemann. \\ 
+			A função limite é dada por 
+			\begin{align}
+			f(x) = \lim_{n \to \infty} f_n(x) = \begin{cases}
+			1, & \text{se } x \in \mathbb{Q} \cap [0,1] \\
+			0, & \text{caso contrário}
+			\end{cases}
+			\end{align}
+			Dado que os racionais são enumeráveis, a função limite $f$ é a função característica dos racionais em $[0,1]$.
 		\end{solution}
 		\part Prove que a função limite $f$ não é integrável de Riemann. \textit{Dica: Considere o supremo e o ínfimo de $f$ em intervalos arbitrariamente pequenos.} 
+		\begin{solution}
+			Como os racionais e irracionais são densos nos reais, para qualquer intervalo $[x_{i-1}, x_i]$ temos que
+			\begin{align}
+			M_i(f) = \sup\{f(x) | x \in [x_{i-1}, x_i]\} = 1 \quad \text{e} \quad m_i(f) = \inf\{f(x) | x \in [x_{i-1}, x_i]\} = 0
+			\end{align}
+			Portanto, para qualquer partição $P$ do intervalo $[0,1]$, a integral superior de Darboux diverge da integral inferior de Darboux, ou seja, a função limite $f$ não é integrável de Riemann.
+		\end{solution}
+
 	\end{parts}
 
 
@@ -84,28 +112,76 @@ Se $f_n: [a,b] \longrightarrow \mathbb{R}$ é uma sequência \textbf{monótona} 
 		O exemplo anterior pode parecer artificial, pois a função limite $f$ não é contínua em nenhum ponto. No entanto, veremos que mesmo se exigirmos a continuidade da função limite, a convergência pontual ainda não é suficiente para garantir a concordância entre a integral do limite e o limite das integrais. Para isso, considere a sequência de funções $f_n: [0,1] \longrightarrow \mathbb{R}$ definida por
 		\begin{align}
 		f_n(x) = \begin{cases}
-			nx, & \text{se } 0 \leq x \leq \frac{1}{n} \\
-			2 - nx, & \text{se } \frac{1}{n} < x \leq \frac{2}{n} \\
+			n^2x, & \text{se } 0 \leq x \leq \frac{1}{n} \\
+			2n - n^2x, & \text{se } \frac{1}{n} < x \leq \frac{2}{n} \\
 			0, & \text{caso contrário}
 		\end{cases}
 		\end{align}
 		Surpreendentemente, esse exemplo será suficiente para indicar a condição que falta para o nosso resultado valer (você consegue adivinhar qual é só olhando para a expressão acima?).
 	\begin{parts}
 		\part Mostre que cada $f_n$ é contínua, Riemann integrável e que a sequência $f_n$ converge pontualmente para a função limite $f(x) = 0$ (que é contínua!).
+		\begin{solution}
+			Cada função $f_n$ é contínua por partes, e nos pontos de transição $x = \frac{1}{n}$ e $x = \frac{2}{n}$, temos que
+			\begin{align}
+			\lim_{x \to \frac{1}{n}^-} f_n(x) = n^2 \cdot \frac{1}{n} = n, \quad \lim_{x \to \frac{1}{n}^+} f_n(x) = 2n - n^2 \cdot \frac{1}{n} = n
+			\end{align}
+			\begin{align}
+			\lim_{x \to \frac{2}{n}^-} f_n(x) = 2n - n^2 \cdot \frac{2}{n} = 0, \quad \lim_{x \to \frac{2}{n}^+} f_n(x) = 0
+			\end{align}
+			Portanto, $f_n$ é contínua em todo o intervalo $[0,1]$. Além disso, como $f_n$ é contínua em um intervalo fechado e limitado, ela é integrável de Riemann. A sequência $\{\frac{2}{n}\}$ converge para 0, logo conforme $n$ cresce, a parte não nula de $f_n$ fica cada vez menor. \\ 
+			Rigorosamente podemos argumentar que para qualquer $x \in [0,1]$, basta tomar um natural $N \geq \frac{2}{x}$, então para todo $n \geq N$, temos que $x > \frac{2}{n}$, o que implica que $f_n(x) = 0$. Portanto, a sequência $f_n$ converge pontualmente para a função limite $f(x) = 0$.   
+		\end{solution}
 		\part Calcule $\int_{0}^{1} f_n(x) \, dx$ e mostre que $\lim_{n \to \infty} \int_{0}^{1} f_n(x) \, dx \neq = \int_{0}^{1} f(x) \, dx$.
+		\begin{solution}
+			A integral de $f_n$ sobre o intervalo $[0,1]$ pode ser calculada dividindo o intervalo em três partes:
+			\begin{align}
+			\int_{0}^{1} f_n(x) \, dx &= \int_{0}^{\frac{1}{n}} n^2x \, dx + \int_{\frac{1}{n}}^{\frac{2}{n}} (2n - n^2x) \, dx + \int_{\frac{2}{n}}^{1} 0 \, dx \\
+			&= \left[ \frac{n^2x^2}{2} \right]_{0}^{\frac{1}{n}} + \left[ 2nx - \frac{n^2x^2}{2} \right]_{\frac{1}{n}}^{\frac{2}{n}} + 0 \\
+			&= \frac{n^2}{2} \cdot \frac{1}{n^2} + \left( 2n \cdot \frac{2}{n} - \frac{n^2}{2} \cdot \frac{4}{n^2} \right) - \left( 2n \cdot \frac{1}{n} - \frac{n^2}{2} \cdot \frac{1}{n^2} \right) \\
+			&= \frac{1}{2} + (4 - 2) - (2 - \frac{1}{2}) \\
+			&= \frac{1}{2} + 2 - \frac{3}{2} \\
+			&= 1
+			\end{align}
+			Portanto, $\int_{0}^{1} f_n(x) \, dx = 1$ para todo $n$. Como a função limite $f(x) = 0$, temos que $\int_{0}^{1} f(x) \, dx = 0$. Logo, 
+			\begin{align}
+			\lim_{n \to \infty} \int_{0}^{1} f_n(x) \, dx = 1 \neq 0 = \int_{0}^{1} f(x) \, dx
+			\end{align}
+		\end{solution}
 		\part Inspecione o gráfico de $f_n$. O que acontece com a sequência de funções $f_n$ à medida que $n \to \infty$? O que isso sugere sobre a condição que falta para garantir a troca do limite com a integral?
+		\begin{solution}
+			À medida que $n \to \infty$, a sequência de funções $f_n$ se torna cada vez mais concentrada em torno de $x = 0$, formando um pico cada vez mais estreito e alto. Isso sugere que a convergência pontual não é suficiente para garantir a troca do limite com a integral, pois a área sob o gráfico de $f_n$ permanece constante (igual a 1) enquanto a função limite é zero. \\ 
+			A condição que falta é uma cota superior para o valor das funções $f_n$, de forma que $|f_n(x)| \leq M$ para todo $x \in [0,1]$ e todo $n \in \mathbb{N}$. 
+
+			Equivalentemente, exigir convergência uniforme da sequência de funções $f_n$ para a função limite $f$ seria suficiente para garantir a troca do limite com a integral para garantir tal cota (vide reflexão no problema seguinte).
+		\end{solution}
 	\end{parts}
 \titledquestion{... mas convergência uniforme é!}[2]
 \begin{parts}
-		\part Suponha temporariamente que $f_n \to f$ uniformemente. Mostre que nesse caso, para todo $\epsilon > 0$ existe $N \in \mathbb{N}$ tal que $|f_n(x) - f(x)| < \epsilon$ para todo $x \in [0,1]$ e $n \geq N$.
-		\part Mostre que isso implica que $|\int_{0}^{1} f_n(x) \, dx - \int_{0}^{1} f(x) \, dx| < \epsilon$ para todo $n \geq N$.
+		\part Suponha temporariamente que $f_n \to f$ uniformemente. Mostre que isso implica que $|\int_{0}^{1} f_n(x) \, dx - \int_{0}^{1} f(x) \, dx| < \epsilon$ para todo $n \geq N$.
+		\begin{solution}
+			
+			Se $f_n \to f$ uniformemente, então para todo $\epsilon > 0$, existe um $N \in \mathbb{N}$ tal que para todo $n \geq N$ e para todo $x \in [0,1]$, temos que 
+			\begin{align}
+			|f_n(x) - f(x)| < \epsilon
+			\end{align}
+			Integrando ambos os lados sobre o intervalo $[0,1]$, obtemos:
+			\begin{align}
+			\left| \int_{0}^{1} f_n(x) \, dx - \int_{0}^{1} f(x) \, dx \right| &= \left| \int_{0}^{1} (f_n(x) - f(x)) \, dx \right| \\
+			&\leq \int_{0}^{1} |f_n(x) - f(x)| \, dx < \int_{0}^{1} \epsilon \, dx = \epsilon
+			\end{align}
+			Portanto, para todo $n \geq N$, temos que 
+			\begin{align}
+			\left|\int_{0}^{1} f_n(x) \, dx - \int_{0}^{1} f(x) \, dx\right| < \epsilon
+			\end{align}
+		\end{solution}
+
 		\begin{reflection}
 			Tire um tempo para refletir sobre a relação entre a convergência uniforme e a condição encontrada no item anterior. Através do teorema de Weierstrass (também chamado de teorema do valor extremo) podemos perceber que a convergência uniforme implica na hipótese que buscamos para garantir o resultado. 
 		\end{reflection}
 
 	\end{parts}
 
-\newpage
+
 \titledquestion{Teorema da convergência dominada para integrais de Riemann}[3]
 Motivado pelos exemplos anteriores, suponha que exista $M > 0$ tal que $|f_n(x)| \leq M$ para todo $x \in [0,1]$ e todo $n \in \mathbb{N}$. Assuma que $f_n \to f$ pontualmente e que $f$ é integrável de Riemann. Provaremos que nesse caso 
 \begin{align}
@@ -113,17 +189,70 @@ Motivado pelos exemplos anteriores, suponha que exista $M > 0$ tal que $|f_n(x)|
 \end{align}
 este resultado é conhecido como \textbf{Teorema da convergência dominada de Arzela}.
 \begin{parts}
-	\part Mostre que para toda função positiva $f: [0,1] \to \mathbb{R}$ e para todo $\epsilon > 0 $ existe uma função contínua $g: [0,1] \to \mathbb{R}$ satisfazendo $0 \leq g(x) \leq f(x)$ para todo $x \in [0,1]$ tal que \begin{align}
+	\part Mostre que para toda função positiva $f: [0,1] \to \mathbb{R}$ e para todo $\epsilon > 0 $ existe uma função contínua $g: [0,1] \to \mathbb{R}$ satisfazendo $0 \leq g(x) \leq f(x)$ para todo $x \in [0,1]$ tal que 
+	\begin{align}
 	\underline{\int_{0}^{1}} f(x) \, dx \leq \int_{0}^{1} g(x) \, dx + \epsilon 
 	\end{align}
 	\textit{Dica: Pela definição de integral inferior, existe uma função escada satisfazendo a desigualdade acima.}
-	\part Assuma o seguinte resultado:
+
+	\begin{solution}
+	Sabemos que a integral inferior de Darboux é definida como o supremo das somas inferiores sobre todas as partições possíveis do intervalo $[0,1]$. Portanto, dado $\epsilon > 0$, existe uma partição $P = \{0 = x_0 < x_1 < \dots < x_n = 1\}$ tal que a soma inferior de Darboux $L(f, P)$ satisfaz:
+	\begin{align}
+	\underline{\int_{0}^{1}} f(x) \, dx < L(f, P) + \frac{\epsilon}{2}
+	\end{align}
+	onde $L(f, P) = \sum_{k=1}^n m_k (x_k - x_{k-1})$ com $m_k = \inf_{x \in [x_{k-1}, x_k]} f(x) \geq 0$.
+
+	Definimos a função escada associada $s: [0,1] \to \mathbb{R}$ por $s(x) = m_k$ em cada subintervalo aberto $(x_{k-1}, x_k)$ e $s(x_k) = \min(m_k, m_{k+1})$ nos nós da partição. Por construção e pela hipótese de não negatividade de $f$, temos que:
+	\begin{align}
+	0 \leq s(x) \leq f(x), \quad \forall x \in [0,1] \quad \text{e} \quad \int_0^1 s(x) \, dx = L(f, P)
+	\end{align}
+
+	A partir de $s$, construímos uma aproximação contínua $g: [0,1] \to \mathbb{R}$ substituindo as descontinuidades nos pontos $x_k$ por interpolações lineares (conexões trapezoidais) em vizinhanças $[x_k - \delta, x_k + \delta]$ suficientemente pequenas ($\delta > 0$). Garantindo que $g(x) \leq s(x)$ em todo o domínio e escolhendo $\delta$ tal que a perda de área sob os trapézios seja estritamente menor que $\frac{\epsilon}{2}$, obtemos uma função $g$ que satisfaz:
+	\begin{enumerate}
+		\item $g$ é contínua em $[0, 1]$;
+		\item $0 \leq g(x) \leq s(x) \leq f(x)$ para todo $x \in [0, 1]$;
+		\item $\displaystyle \int_0^1 (s(x) - g(x)) \, dx < \frac{\epsilon}{2} \implies \int_0^1 s(x) \, dx < \int_0^1 g(x) \, dx + \frac{\epsilon}{2}$.
+	\end{enumerate}
+
+	Encadeando as desigualdades obtidas:
+	\begin{align}
+	\underline{\int_0^1} f(x) \, dx &< L(f, P) + \frac{\epsilon}{2} \\
+	&= \int_0^1 s(x) \, dx + \frac{\epsilon}{2} \\
+	&< \left(\int_0^1 g(x) \, dx + \frac{\epsilon}{2}\right) + \frac{\epsilon}{2} \\
+	&= \int_0^1 g(x) \, dx + \epsilon
+	\end{align}
+
+	Conclui-se que existe uma função contínua $g: [0,1] \to \mathbb{R}$ satisfazendo $0 \leq g(x) \leq f(x)$ para todo $x \in [0,1]$ tal que:
+	\begin{align}
+	\underline{\int_0^1} f(x) \, dx \leq \int_0^1 g(x) \, dx + \epsilon
+	\end{align}
+	\end{solution}
+
+		
+	\part O item anterior pode ser usado para provar o lema a seguir, no entanto, por ser uma prova trabalhosa apenas assuma o seguinte resultado:
 	\begin{lemma}
 	Se $f_n$ é uma sequência decrescente de funções limitadas em $[0,1]$ que converge pontualmente para $0$, então \begin{align}
 	\lim_{n \to \infty} \underline{\int_{0}^{1}} f_n(x) \, dx = 0 
 	\end{align} 
 	\end{lemma}	
-	a partir disso, prove o \textbf{Teorema da convergência dominada de Arzela}. 
+	e a partir disso, prove o \textbf{Teorema da convergência dominada de Arzela} para sequências monotônicas (\textit{Dica: Defina uma função auxíliar $g_n$ e use o lema acima}). 
+	\begin{solution}
+	Para tal, podemos assumir sem perda de generalidade que $0 \leq f_n(x) \leq M$ para todo $x \in [0,1]$ e todo $n \in \mathbb{N}$ e que $\lim_{n \to \infty} f_n(x) = 0$ para todo $x \in [0,1]$ (caso contrário, basta definir $g_n(x) = f_n(x) - f(x)$). \\ 
+	Para todo $n \in \mathbb{N}$ e todo $x \in [0,1]$, definimos a função auxiliar
+	\begin{align}
+	h_n(x) = \sup_{k \geq n} f_k(x)
+	\end{align}
+	então $0 \leq f_n(x) \leq h_n(x)$ para todo $x \in [0,1]$ e todo $n \in \mathbb{N}$, e a sequência $\{h_n\}$ é decrescente e converge pontualmente para $0$. Portanto, pelo lema acima, temos que
+	\begin{align}
+	\lim_{n \to \infty} \underline{\int_{0}^{1}} h_n(x) \, dx = 0
+	\end{align}
+	Como $f_n(x) \leq h_n(x)$, temos que
+	\begin{align}
+	0 \leq \lim_{n \to \infty} \int_{0}^{1} f_n(x) \, dx \leq \lim_{n \to \infty}\underline{\int_{0}^{1}} h_n(x) \, dx	= 0
+	\end{align}
+	O que completa a prova.
+	\end{solution}
 \end{parts}
+
 \end{questions}
 \end{document}

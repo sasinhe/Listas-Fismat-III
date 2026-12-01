@@ -1,0 +1,79 @@
+% !TEX program = xelatex
+
+\documentclass[answers, reflections]{padajar-pset}
+
+
+% Required document information
+\date         {2026.2}
+\classnum     {FMA 322}
+\classname    {Física Matemática III}
+\assignment   {Lista 3}
+\pdftitle     {FMA 322 - Lista 3}
+
+% \professors, \collaborators, can be
+%		- undefined (and will not be printed)
+%		- have one name (and will be singular)
+% 		- have many names (and will be plural)
+
+\professors   {Ricardo Correa da Silva}
+
+
+\usepackage{lipsum}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[portuguese]{babel}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem*{definition*}{Definition}
+\begin{document}
+\begin{questions}
+    \titledquestion{Valor Principal de Cauchy}[3]
+    Defina o funcional $\operatorname{vp}: \mathcal{D}(\mathbb{R}) \to \mathbb{C}$ por
+    \[
+        \operatorname{vp}(f) = \lim_{\epsilon \to 0^+} \int_{\mathbb{R} \setminus [-\epsilon, \epsilon]} \frac{f(x)}{x} \, \mathrm{d}x,
+    \]
+    denominado \textit{valor principal de Cauchy} (também denotado por $\operatorname{vp}\!\left(\frac{1}{x}\right)$).
+    \begin{parts}
+        \part Mostre que $\operatorname{vp}(f) = \int_0^\infty \frac{f(x) - f(-x)}{x} \, \mathrm{d}x$ para todo $f \in \mathcal{D}(\mathbb{R})$ e use essa identidade para mostrar que o limite existe e é finito.
+        \part Prove que $\operatorname{vp} \in \mathcal{D}'(\mathbb{R})$, ou seja, que o funcional é linear e sequencialmente contínuo.
+        \part Mostre que $\operatorname{vp}$ não é uma distribuição regular, isto é, que não existe $g \in L^1_{\text{loc}}(\mathbb{R})$ tal que $\operatorname{vp}(f) = \int_{\mathbb{R}} g(x) f(x) \, \mathrm{d}x$ para todo $f \in \mathcal{D}(\mathbb{R})$.
+    \end{parts}
+
+    \titledquestion{Distribuições com Derivada Nula}[3]
+    Seja $I := (a,b) \subset \mathbb{R}$ um intervalo aberto e seja $\phi \in \mathcal{D}'(I)$ uma distribuição com $\phi' = 0$. Mostre que $\phi$ é uma distribuição constante, ou seja, que existe $c \in \mathbb{C}$ tal que $\phi(f) = c \int_I f(x) \, \mathrm{d}x$ para todo $f \in \mathcal{D}(I)$. Para tal, siga os passos abaixo (lembrando que $\mathcal{D}(I)$ coincide como conjunto com $\mathcal{C}^{\infty}_c(I)$, o espaço das funções infinitamente diferenciáveis com suporte compacto em $I$):
+    \begin{parts}
+        \part Seja $f \in \mathcal{C}^{\infty}_c(I)$. Mostre que existe $g \in \mathcal{C}^{\infty}_c(I)$ tal que $g' = f$ se, e somente se, $\int_I f(x) \, \mathrm{d}x = 0$.
+        \part Seja $h \in \mathcal{C}^{\infty}_c(I)$ uma função fixada tal que $\int_I h(x) \, \mathrm{d}x = 1$. Mostre que, para todo $f \in \mathcal{C}^{\infty}_c(I)$, existe $g \in \mathcal{C}^{\infty}_c(I)$ tal que $g' = \left(\int_I f(x) \, \mathrm{d}x\right) h - f$.
+        \part Use os itens anteriores para concluir que $\phi(f) = c \int_I f(x) \, \mathrm{d}x$ para todo $f \in \mathcal{C}^{\infty}_c(I)$, onde $c := \phi(h)$.
+    \end{parts}
+
+    \titledquestion{Derivadas de Distribuições Comuns}[2]
+    Calcule as derivadas no sentido das distribuições das distribuições regulares definidas pelas seguintes funções:
+    \begin{parts}
+        \part Função degrau de Heaviside $H(x)$, definida por $H(x) = 0$ se $x < 0$ e $H(x) = 1$ se $x \geq 0$.
+        \part $f(x) = |x|$.
+        \part $f(x) = \operatorname{sgn}(x)$, definida por $\operatorname{sgn}(x) = -1$ se $x < 0$, $\operatorname{sgn}(x) = 0$ se $x = 0$ e $\operatorname{sgn}(x) = 1$ se $x > 0$.
+    \end{parts}
+
+    
+    \titledquestion{Cálculo de Transformadas de Fourier}[2]
+    Adotando a convenção $\mathcal{F}(\varphi)(\xi) = \int_{\mathbb{R}} \varphi(x) e^{-i\xi x} \, \mathrm{d}x$ para $\varphi \in \mathcal{S}(\mathbb{R})$ (e sua extensão por dualidade a $\mathcal{S}'(\mathbb{R})$), calcule as seguintes transformadas de Fourier:
+    \begin{parts}
+        \part $\mathcal{F}(e^{-ax^2})$, para $a > 0$.
+        \part $\mathcal{F}(H)$, onde $H$ é a função de Heaviside.
+        \part $\mathcal{F}(\delta_0)$, onde $\delta_0$ é a distribuição delta de Dirac centrada na origem.
+    \end{parts}
+
+
+    \section*{Questão Extra!}
+    A seguinte questão é opcional e não será avaliada, mas \textbf{valerá 1 ponto adicional na média final das listas}. Recomendo que vocês tentem resolvê-la! 
+
+    \titledquestion{Distribuições Temperadas sem Crescimento Polinomial}
+    Seja $\mathcal{S}'(\mathbb{R})$ o espaço das distribuições temperadas e $\mathcal{D}'_{\text{reg}}(\mathbb{R})$ o espaço das distribuições regulares. Mostre que toda função contínua de crescimento polinomial — ou seja, toda $f \in \mathcal{C}(\mathbb{R})$ para a qual existem $C > 0$ e $N \in \mathbb{N}$ tais que $|f(x)| \leq C(1 + |x|^N)$ para todo $x \in \mathbb{R}$ — define um elemento em $\mathcal{S}'(\mathbb{R}) \cap \mathcal{D}'_{\text{reg}}(\mathbb{R})$, mas que a recíproca é falsa (exibindo um contraexemplo explícito). \\ 
+    \textit{Dica: Experimente a função $f(x) = e^{x} sin(e^x) = - \frac{d}{dx}(cos(e^x))$.}
+    
+
+
+\end{questions}
+\end{document}
+
+

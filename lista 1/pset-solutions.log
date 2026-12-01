@@ -1,10 +1,10 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.8.10)  13 AUG 2026 16:37
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.8.10)  1 SEP 2026 00:50
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"/home/sasinhe/Documents/Listas Fismat III/padajar-templates/pset/pset-solutions"
-(/home/sasinhe/Documents/Listas Fismat III/padajar-templates/pset/pset-solutions.tex
+**"/home/sasinhe/Documents/Apresentações/Listas Fismat III/lista 1/pset-solutions"
+(/home/sasinhe/Documents/Apresentações/Listas Fismat III/lista 1/pset-solutions.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (./padajar-pset.cls
@@ -1913,8 +1913,8 @@ LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
 (Font)              scaled to size 9.0pt on input line 66.
  [1
 
-] [2] [3]
-This exam contains 4 questions with 9 parts, 0 subparts, and 0 subsubparts.
+] [2] [3] [4] [5] [6] [7]
+This exam contains 4 questions with 8 parts, 0 subparts, and 0 subsubparts.
 This exam has a total of 10 points.
 This exam has a total of 0 bonus points.
 (./pset-solutions.aux)
@@ -1926,12 +1926,12 @@ Package rerunfilecheck Info: File `pset-solutions.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 45666 strings out of 468168
- 937986 string characters out of 5438844
- 1674924 words of memory out of 5000000
- 73650 multiletter control sequences out of 15000+600000
+ 45699 strings out of 468168
+ 938676 string characters out of 5438844
+ 1680921 words of memory out of 5000000
+ 73683 multiletter control sequences out of 15000+600000
  631570 words of font info for 121 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 146i,16n,159p,557b,2936s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 146i,17n,159p,752b,2936s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on pset-solutions.pdf (3 pages).
+Output written on pset-solutions.pdf (7 pages).
