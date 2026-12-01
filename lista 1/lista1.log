@@ -1,10 +1,10 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.8.10)  19 AUG 2026 18:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.12.1)  1 DEC 2026 17:11
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"/home/sasinhe/Documents/Apresentações/Listas Fismat III/lista 1/pset-example"
-(/home/sasinhe/Documents/Apresentações/Listas Fismat III/lista 1/pset-example.tex
+**"/home/sasabriny_pc/Documents/Listas-Fismat-III/lista 1/lista1"
+(/home/sasabriny_pc/Documents/Listas-Fismat-III/lista 1/lista1.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (./padajar-pset.cls
@@ -1794,8 +1794,8 @@ Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
  (/usr/share/texmf-dist/tex/latex/lipsum/lipsum.ltd.tex))
 LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
 (Font)              scaled to size 10.0pt on input line 23.
- (./pset-example.aux)
-\openout1 = `pset-example.aux'.
+ (./lista1.aux)
+\openout1 = `lista1.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
 LaTeX Font Info:    ... okay on input line 23.
@@ -1869,9 +1869,9 @@ Package caption Info: threeparttable package is loaded.
 Package caption Info: End \AtBeginDocument code.
 Package hyperref Info: Option `colorlinks' set `true' on input line 23.
 Package hyperref Info: Link coloring ON on input line 23.
-(./pset-example.out) (./pset-example.out)
+(./lista1.out) (./lista1.out)
 \@outlinefile=\write4
-\openout4 = `pset-example.out'.
+\openout4 = `lista1.out'.
 
 LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
 (Font)              scaled to size 14.4pt on input line 24.
@@ -1928,21 +1928,21 @@ Underfull \hbox (badness 10000) in paragraph at lines 122--123
 This exam contains 4 questions with 8 parts, 0 subparts, and 0 subsubparts.
 This exam has a total of 10 points.
 This exam has a total of 0 bonus points.
-(./pset-example.aux)
+(./lista1.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-Package rerunfilecheck Info: File `pset-example.out' has not changed.
+Package rerunfilecheck Info: File `lista1.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 45656 strings out of 468168
- 937705 string characters out of 5438844
- 1671918 words of memory out of 5000000
- 73640 multiletter control sequences out of 15000+600000
+ 45656 strings out of 470191
+ 937564 string characters out of 5479697
+ 1666499 words of memory out of 5000000
+ 73503 multiletter control sequences out of 15000+600000
  631570 words of font info for 121 fonts, out of 8000000 for 9000
- 1348 hyphenation exceptions out of 8191
- 146i,16n,159p,554b,2936s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 14 hyphenation exceptions out of 8191
+ 146i,16n,159p,539b,2936s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on pset-example.pdf (3 pages).
+Output written on lista1.pdf (3 pages).

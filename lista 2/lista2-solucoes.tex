@@ -7,8 +7,8 @@
 \date         {2026.2}
 \classnum     {FMA 322}
 \classname    {Física Matemática III}
-\assignment   {Lista 1}
-\pdftitle     {FMA 322 - Lista 1}
+\assignment   {Lista 2}
+\pdftitle     {FMA 322 - Lista 2}
 
 % \professors, \collaborators, can be
 %		- undefined (and will not be printed)
@@ -21,238 +21,160 @@
 \usepackage{lipsum}
 
 \begin{document}
-	\section*{Quando podemos trocar o limite com a integral de Riemman?}
-Seja $a < b$ e suponha que $f_n: [a,b] \longrightarrow \mathbb{R}$ é uma sequência de funções integráveis à Riemann tal que  
-\begin{align}
-f_n(x) \longrightarrow f(x) \quad \text{para todo } x \in [a,b].
-\end{align}
-A partir disso, é tentador afirmar que
-\begin{align}
-\int_{a}^{b} \lim_{ n \to \infty } f_n(x) \, dx = \int_{a}^{b} f(x) \, dx = \lim_{n \to \infty} \int_{a}^{b} f_n(x) \, dx.
-\end{align}
+	\section*{De Dentro para Fora ou de Fora para Dentro? A Construção de Medidas}
+Ao tentarmos estender a noção intuitiva de volume ou comprimento para subconjuntos de um espaço abstrato $X$, deparamo-nos com um dilema estrutural fundamental: por onde devemos começar?
 
-No entanto, isso não é necessariamente verdade. A convergência pontual não é suficiente para garantir que a integral do limite seja igual ao limite das integrais. Nesta lista de exercícios, investigaremos por que essa troca não é automática e determinaremos condições adicionais sob as quais ela se torna válida.
+Historicamente e conceitualmente, a teoria da medida oferece dois caminhos antagônicos, mas complementares:
+\begin{enumerate}
+    \item \textbf{A abordagem "de dentro para fora" (via Pré-Medidas):} Começamos com uma família simples de blocos fundamentais bem comportados, mas que não englobam todos os subconjuntos de $X$, onde o volume é intuitivo e satisfaz aditividade finita ou enumerável. O desafio aqui não é a aditividade, mas o domínio: como expandir $\mu_{0}$ para uma família de subconjuntos rica o bastante para a análise matemática sem perder a consistência?
+    \item \textbf{A abordagem "de fora para dentro" (via Medidas Exteriores):} Abrangemos todo o espaço definindo uma função de conjunto $\mu^{*}:\mathcal{P}(X)\longrightarrow[0,\infty]$ por coberturas mínimas. O domínio é irrestrito, ou seja, engloba todos os subconjuntos de $X$, mas o preço cobrado é alto: a aditividade é degradada para mera subaditividade enumerável $\left(\mu^{*}\left(\bigcup A_{n}\right) \le \sum \mu^{*}(A_{n})\right)$.
+\end{enumerate}
 
-Para formalizar a integrabilidade, recordemos a construção via \textbf{somas e integrais de Darboux}. Dada uma função limitada $f: [a,b] \to \mathbb{R}$ e uma partição $P = \{x_0, x_1, \dots, x_k\}$ do intervalo $[a,b]$, definimos em cada subintervalo $[x_{i-1}, x_i]$:
-\begin{itemize}
-    \item $M_i(f) = \sup \{f(x) \mid x \in [x_{i-1}, x_i]\}$
-    \item $m_i(f) = \inf \{f(x) \mid x \in [x_{i-1}, x_i]\}$
-\end{itemize}
-
-A \textbf{soma superior} $U(f, P)$ e a \textbf{soma inferior} $L(f, P)$ de Darboux associadas à partição $P$ são dadas por:
+Para reconciliar essas duas filosofias, Constantin Carathéodory introduziu o critério de corte: um conjunto $E\subseteq X$ é dito $\mu^{*}$-mensurável (segundo Carathéodory) se, para todo "conjunto de teste" $A\subseteq X$,
 \begin{align}
-U(f, P) = \sum_{i=1}^{k} M_i(f) (x_i - x_{i-1}) \quad \text{e} \quad L(f, P) = \sum_{i=1}^{k} m_i(f) (x_i - x_{i-1}).
+\mu^{*}(A) = \mu^{*}(A\cap E) + \mu^{*}(A\cap E^{c}).
 \end{align}
 
-Tomando o ínfimo e o supremo sobre todas as possíveis partições $\mathcal{P}$ do intervalo $[a,b]$, obtemos a \textbf{integral superior} e a \textbf{integral inferior} de Darboux, respectivamente:
+Por trás dessa definição de aparência inocente, esconde-se uma ideia profunda: a aditividade de uma medida exterior é recuperada, mas apenas para os conjuntos que respeitam o critério de Carathéodory. Em outras palavras, a subaditividade da medida exterior $\mu^{*}$ é "filtrada" por este critério, permitindo que apenas os conjuntos que não "quebram" a aditividade sejam considerados mensuráveis. Pode-se assim considerar o critério de Carathéodory como a ponte entre estes dois caminhos de construção de medidas.
+
+O objetivo deste estudo dirigido é entender a diferença entre essas duas abordagens (que vocês logo provarão que são as únicas possíveis!) e investigar como o critério de Carathéodory traz informação estrutural suficiente para excluir conjuntos que geram a falha da aditividade, mas sem restringir o domínio excessivamente.
+
+\newpage
+	\section*{Folha de "Cola" para o Estudo Dirigido}
+Para facilitar a vida de vocês, vou deixar aqui uma folha de cola com algumas definições e resultados que serão úteis para a resolução das questões.
+
+A primeira delas é uma medida exterior específica nos reais, que será usada na Questão 1.
+
+\begin{definition}[Medida exterior; $l(\cdot)$]
+A medida exterior induzida $l(\cdot):\mathcal{P}(\mathbb{R})\longrightarrow[0,\infty]$ é definida por
 \begin{align}
-\overline{\int_{a}^{b}} f(x) \, dx = \inf_{P \in \mathcal{P}} U(f, P) \quad \text{e} \quad \underline{\int_{a}^{b}} f(x) \, dx = \sup_{P \in \mathcal{P}} L(f, P).
+l(E) = \inf\left\{\sum_{k=1}^{\infty}l(I_{k}) : I_{1}, I_{2}, \dots \text{ são intervalos abertos tais que } E \subseteq \bigcup_{k=1}^{\infty} I_{k}\right\}
 \end{align}
+onde $l(I_{k})$ é o comprimento do intervalo $I_{k}$.
+\end{definition}
 
-Dizemos que uma função $f: [a,b] \to \mathbb{R}$ é \textbf{integrável à Riemann} se suas integrais superiores e inferiores de Darboux coincidem, isto é:
-\begin{align}
-\overline{\int_{a}^{b}} f(x) \, dx = \underline{\int_{a}^{b}} f(x) \, dx = \int_{a}^{b} f(x) \, dx.
-\end{align}
+Também deixarei as seguintes definições.
 
-Nesta lista, assumiremos o seguinte resultado clássico:
+\begin{definition}[Anel de conjuntos]
+Seja $X$ um conjunto. Uma família $\mathcal{A}\subset\mathcal{P}(X)$ é chamada de anel de conjuntos se satisfaz as seguintes propriedades:
+\begin{enumerate}
+    \item Se $E,F\in \mathcal{A}$ então $E\setminus F\in \mathcal{A}$;
+    \item Se $E,F\in \mathcal{A}$, então $E\cup F\in \mathcal{A}$.
+\end{enumerate}
+Se além dessas propriedades, $\mathcal{A}$ também satisfaz que $X\in \mathcal{A}$ então $\mathcal{A}$ é fechada sob uniões e diferenças finitas e é chamada de álgebra de conjuntos.
+\end{definition}
 
-\begin{theorem}[Teorema de convergência uniforme de Dini]
-Se $f_n: [a,b] \longrightarrow \mathbb{R}$ é uma sequência \textbf{monótona} de funções contínuas que converge pontualmente para uma função contínua $f: [a,b] \longrightarrow \mathbb{R}$, então a convergência é uniforme. 
-\end{theorem}
-		
+\begin{definition}[$\sigma$-álgebra]
+Seja $X$ um conjunto. Um anel de conjuntos $\mathcal{A}\subset\mathcal{P}(X)$ é uma $\sigma$-álgebra se além das propriedades de anel, também for fechada sob uniões e interseções enumeráveis.
+\end{definition}
+
+\begin{definition}[Medida exterior]
+Seja $X$ um conjunto. Uma medida exterior é uma função $|\cdot|:\mathcal{P}(X)\longrightarrow[0,\infty]$ que satisfaz:
+\begin{enumerate}
+    \item $|\emptyset|=0$;
+    \item Para qualquer sequência de conjuntos $\{E_{k}\}_{k=1}^{\infty}\subseteq\mathcal{P}(X)$, temos que
+    \begin{align}
+    \left|\bigcup_{k=1}^{\infty}E_{k}\right| \le \sum_{k=1}^{\infty}|E_{k}|.
+    \end{align}
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Pré-medida]
+Seja $X$ um conjunto e $\mathcal{A}\subset\mathcal{P}(X)$ uma álgebra de conjuntos. Uma função $\mu_{0}:\mathcal{A}\longrightarrow[0,\infty]$ é chamada de pré-medida se satisfaz:
+\begin{enumerate}
+    \item $\mu_{0}(\emptyset)=0$;
+    \item Para qualquer sequência contável (ou finita) de conjuntos disjuntos $\{E_{k}\}_{k=1}^{\infty}$ tal que sua união está em $\mathcal{A}$, temos que
+    \begin{align}
+    \mu_{0}\left(\bigcup_{k=1}^{\infty}E_{k}\right) = \sum_{k=1}^{\infty}\mu_{0}(E_{k}).
+    \end{align}
+\end{enumerate}
+Assim, o que falta para uma pré-medida se tornar uma medida é estar definida numa $\sigma$-álgebra.
+\end{definition}
+
+\newpage
 	\begin{questions}
-	\titledquestion{Convergência pontual é suficiente?}[2]
-		Em primeiro lugar, mostremos que a afirmação acima não é verdadeira em geral. Para isso, seja $\mathbb{Q} \cap [0,1] = \{q_1, q_2, q_3, \ldots\}$ uma enumeração dos racionais e considere a sequência de funções $f_n: [0,1] \longrightarrow \mathbb{R}$ definida por
-		\begin{align}
-		f_n(x) = \begin{cases}
-			1, & \text{se } x \in \{q_1, q_2, \ldots, q_n\} \\
-			0, & \text{caso contrário}
-		\end{cases}
-		\end{align}
-
-	\begin{parts}
-		\part Prove que cada $f_n$ é integrável de Riemann e determine a função limite $f(x) = \lim_{n \to \infty} f_n(x)$.
-		\begin{solution}
-			Como os irracionais são densos nos reais, sabemos que o ínifimo da função $f_n(x)$ dentro de qualquer partição é dado por 
-			\begin{align}
-			m_i(f_n) = \inf\{f_n(x) | x \in [x_{i-1}, x_i]\} = 0
-			\end{align}
-			Logo, para provar que $f_n$ é integrável de Riemann, basta mostrar que para todo $\epsilon >0$ podemos encontrar uma partição $P$ tal que 
-			\begin{align}
-			U(f_n,P) < \epsilon
-			\end{align}
-			Para tal, tomemos $\delta < \frac{\epsilon}{2n}$ e consideremos o conjunto $\mathcal{S}$ composto pelos intervalos $[q_i - \delta, q_i + \delta] \cap [0,1]$ para $i = 1, 2, \ldots, n$. A partição que buscamos é dada pela união de $\{0,1\}$ com os pontos extremos dos intevalos em $\mathcal{S}$. Tais intevalos se dividem em dois tipos: aqueles que contêm algum $q_i$ e aqueles que não contêm nenhum $q_i$. Para os intervalos do primeiro tipo, temos que $M_i(f_n) = 1$ e o comprimento do intervalo é no máximo $2\delta$. Para os intervalos do segundo tipo, temos que $M_i(f_n) = 0$. Logo, a soma superior de Darboux para essa partição é dada por
-			\begin{align}
-			U(f_n,P) = \sum_{i=1}^{k} M_i(f_n) (x_i - x_{i-1}) \leq 2n\delta < \epsilon
-			\end{align}
-			Portanto, $f_n$ é integrável de Riemann. \\ 
-			A função limite é dada por 
-			\begin{align}
-			f(x) = \lim_{n \to \infty} f_n(x) = \begin{cases}
-			1, & \text{se } x \in \mathbb{Q} \cap [0,1] \\
-			0, & \text{caso contrário}
-			\end{cases}
-			\end{align}
-			Dado que os racionais são enumeráveis, a função limite $f$ é a função característica dos racionais em $[0,1]$.
-		\end{solution}
-		\part Prove que a função limite $f$ não é integrável de Riemann. \textit{Dica: Considere o supremo e o ínfimo de $f$ em intervalos arbitrariamente pequenos.} 
-		\begin{solution}
-			Como os racionais e irracionais são densos nos reais, para qualquer intervalo $[x_{i-1}, x_i]$ temos que
-			\begin{align}
-			M_i(f) = \sup\{f(x) | x \in [x_{i-1}, x_i]\} = 1 \quad \text{e} \quad m_i(f) = \inf\{f(x) | x \in [x_{i-1}, x_i]\} = 0
-			\end{align}
-			Portanto, para qualquer partição $P$ do intervalo $[0,1]$, a integral superior de Darboux diverge da integral inferior de Darboux, ou seja, a função limite $f$ não é integrável de Riemann.
-		\end{solution}
-
-	\end{parts}
-
-
-
-	\titledquestion{Continuidade também não é suficiente...}[3]
-		O exemplo anterior pode parecer artificial, pois a função limite $f$ não é contínua em nenhum ponto. No entanto, veremos que mesmo se exigirmos a continuidade da função limite, a convergência pontual ainda não é suficiente para garantir a concordância entre a integral do limite e o limite das integrais. Para isso, considere a sequência de funções $f_n: [0,1] \longrightarrow \mathbb{R}$ definida por
-		\begin{align}
-		f_n(x) = \begin{cases}
-			n^2x, & \text{se } 0 \leq x \leq \frac{1}{n} \\
-			2n - n^2x, & \text{se } \frac{1}{n} < x \leq \frac{2}{n} \\
-			0, & \text{caso contrário}
-		\end{cases}
-		\end{align}
-		Surpreendentemente, esse exemplo será suficiente para indicar a condição que falta para o nosso resultado valer (você consegue adivinhar qual é só olhando para a expressão acima?).
-	\begin{parts}
-		\part Mostre que cada $f_n$ é contínua, Riemann integrável e que a sequência $f_n$ converge pontualmente para a função limite $f(x) = 0$ (que é contínua!).
-		\begin{solution}
-			Cada função $f_n$ é contínua por partes, e nos pontos de transição $x = \frac{1}{n}$ e $x = \frac{2}{n}$, temos que
-			\begin{align}
-			\lim_{x \to \frac{1}{n}^-} f_n(x) = n^2 \cdot \frac{1}{n} = n, \quad \lim_{x \to \frac{1}{n}^+} f_n(x) = 2n - n^2 \cdot \frac{1}{n} = n
-			\end{align}
-			\begin{align}
-			\lim_{x \to \frac{2}{n}^-} f_n(x) = 2n - n^2 \cdot \frac{2}{n} = 0, \quad \lim_{x \to \frac{2}{n}^+} f_n(x) = 0
-			\end{align}
-			Portanto, $f_n$ é contínua em todo o intervalo $[0,1]$. Além disso, como $f_n$ é contínua em um intervalo fechado e limitado, ela é integrável de Riemann. A sequência $\{\frac{2}{n}\}$ converge para 0, logo conforme $n$ cresce, a parte não nula de $f_n$ fica cada vez menor. \\ 
-			Rigorosamente podemos argumentar que para qualquer $x \in [0,1]$, basta tomar um natural $N \geq \frac{2}{x}$, então para todo $n \geq N$, temos que $x > \frac{2}{n}$, o que implica que $f_n(x) = 0$. Portanto, a sequência $f_n$ converge pontualmente para a função limite $f(x) = 0$.   
-		\end{solution}
-		\part Calcule $\int_{0}^{1} f_n(x) \, dx$ e mostre que $\lim_{n \to \infty} \int_{0}^{1} f_n(x) \, dx \neq = \int_{0}^{1} f(x) \, dx$.
-		\begin{solution}
-			A integral de $f_n$ sobre o intervalo $[0,1]$ pode ser calculada dividindo o intervalo em três partes:
-			\begin{align}
-			\int_{0}^{1} f_n(x) \, dx &= \int_{0}^{\frac{1}{n}} n^2x \, dx + \int_{\frac{1}{n}}^{\frac{2}{n}} (2n - n^2x) \, dx + \int_{\frac{2}{n}}^{1} 0 \, dx \\
-			&= \left[ \frac{n^2x^2}{2} \right]_{0}^{\frac{1}{n}} + \left[ 2nx - \frac{n^2x^2}{2} \right]_{\frac{1}{n}}^{\frac{2}{n}} + 0 \\
-			&= \frac{n^2}{2} \cdot \frac{1}{n^2} + \left( 2n \cdot \frac{2}{n} - \frac{n^2}{2} \cdot \frac{4}{n^2} \right) - \left( 2n \cdot \frac{1}{n} - \frac{n^2}{2} \cdot \frac{1}{n^2} \right) \\
-			&= \frac{1}{2} + (4 - 2) - (2 - \frac{1}{2}) \\
-			&= \frac{1}{2} + 2 - \frac{3}{2} \\
-			&= 1
-			\end{align}
-			Portanto, $\int_{0}^{1} f_n(x) \, dx = 1$ para todo $n$. Como a função limite $f(x) = 0$, temos que $\int_{0}^{1} f(x) \, dx = 0$. Logo, 
-			\begin{align}
-			\lim_{n \to \infty} \int_{0}^{1} f_n(x) \, dx = 1 \neq 0 = \int_{0}^{1} f(x) \, dx
-			\end{align}
-		\end{solution}
-		\part Inspecione o gráfico de $f_n$. O que acontece com a sequência de funções $f_n$ à medida que $n \to \infty$? O que isso sugere sobre a condição que falta para garantir a troca do limite com a integral?
-		\begin{solution}
-			À medida que $n \to \infty$, a sequência de funções $f_n$ se torna cada vez mais concentrada em torno de $x = 0$, formando um pico cada vez mais estreito e alto. Isso sugere que a convergência pontual não é suficiente para garantir a troca do limite com a integral, pois a área sob o gráfico de $f_n$ permanece constante (igual a 1) enquanto a função limite é zero. \\ 
-			A condição que falta é uma cota superior para o valor das funções $f_n$, de forma que $|f_n(x)| \leq M$ para todo $x \in [0,1]$ e todo $n \in \mathbb{N}$. 
-
-			Equivalentemente, exigir convergência uniforme da sequência de funções $f_n$ para a função limite $f$ seria suficiente para garantir a troca do limite com a integral para garantir tal cota (vide reflexão no problema seguinte).
-		\end{solution}
-	\end{parts}
-\titledquestion{... mas convergência uniforme é!}[2]
-\begin{parts}
-		\part Suponha temporariamente que $f_n \to f$ uniformemente. Mostre que isso implica que $|\int_{0}^{1} f_n(x) \, dx - \int_{0}^{1} f(x) \, dx| < \epsilon$ para todo $n \geq N$.
-		\begin{solution}
-			
-			Se $f_n \to f$ uniformemente, então para todo $\epsilon > 0$, existe um $N \in \mathbb{N}$ tal que para todo $n \geq N$ e para todo $x \in [0,1]$, temos que 
-			\begin{align}
-			|f_n(x) - f(x)| < \epsilon
-			\end{align}
-			Integrando ambos os lados sobre o intervalo $[0,1]$, obtemos:
-			\begin{align}
-			\left| \int_{0}^{1} f_n(x) \, dx - \int_{0}^{1} f(x) \, dx \right| &= \left| \int_{0}^{1} (f_n(x) - f(x)) \, dx \right| \\
-			&\leq \int_{0}^{1} |f_n(x) - f(x)| \, dx < \int_{0}^{1} \epsilon \, dx = \epsilon
-			\end{align}
-			Portanto, para todo $n \geq N$, temos que 
-			\begin{align}
-			\left|\int_{0}^{1} f_n(x) \, dx - \int_{0}^{1} f(x) \, dx\right| < \epsilon
-			\end{align}
-		\end{solution}
-
-		\begin{reflection}
-			Tire um tempo para refletir sobre a relação entre a convergência uniforme e a condição encontrada no item anterior. Através do teorema de Weierstrass (também chamado de teorema do valor extremo) podemos perceber que a convergência uniforme implica na hipótese que buscamos para garantir o resultado. 
-		\end{reflection}
-
-	\end{parts}
-
-
-\titledquestion{Teorema da convergência dominada para integrais de Riemann}[3]
-Motivado pelos exemplos anteriores, suponha que exista $M > 0$ tal que $|f_n(x)| \leq M$ para todo $x \in [0,1]$ e todo $n \in \mathbb{N}$. Assuma que $f_n \to f$ pontualmente e que $f$ é integrável de Riemann. Provaremos que nesse caso 
-\begin{align}
-\lim_{ n \to \infty } \int_{0}^{1} f_n(x) \, dx = \int_{0}^{1} \lim_{ n \to \infty } f_n(x) \, dx
-\end{align}
-este resultado é conhecido como \textbf{Teorema da convergência dominada de Arzela}.
-\begin{parts}
-	\part Mostre que para toda função positiva $f: [0,1] \to \mathbb{R}$ e para todo $\epsilon > 0 $ existe uma função contínua $g: [0,1] \to \mathbb{R}$ satisfazendo $0 \leq g(x) \leq f(x)$ para todo $x \in [0,1]$ tal que 
-	\begin{align}
-	\underline{\int_{0}^{1}} f(x) \, dx \leq \int_{0}^{1} g(x) \, dx + \epsilon 
-	\end{align}
-	\textit{Dica: Pela definição de integral inferior, existe uma função escada satisfazendo a desigualdade acima.}
-
-	\begin{solution}
-	Sabemos que a integral inferior de Darboux é definida como o supremo das somas inferiores sobre todas as partições possíveis do intervalo $[0,1]$. Portanto, dado $\epsilon > 0$, existe uma partição $P = \{0 = x_0 < x_1 < \dots < x_n = 1\}$ tal que a soma inferior de Darboux $L(f, P)$ satisfaz:
-	\begin{align}
-	\underline{\int_{0}^{1}} f(x) \, dx < L(f, P) + \frac{\epsilon}{2}
-	\end{align}
-	onde $L(f, P) = \sum_{k=1}^n m_k (x_k - x_{k-1})$ com $m_k = \inf_{x \in [x_{k-1}, x_k]} f(x) \geq 0$.
-
-	Definimos a função escada associada $s: [0,1] \to \mathbb{R}$ por $s(x) = m_k$ em cada subintervalo aberto $(x_{k-1}, x_k)$ e $s(x_k) = \min(m_k, m_{k+1})$ nos nós da partição. Por construção e pela hipótese de não negatividade de $f$, temos que:
-	\begin{align}
-	0 \leq s(x) \leq f(x), \quad \forall x \in [0,1] \quad \text{e} \quad \int_0^1 s(x) \, dx = L(f, P)
-	\end{align}
-
-	A partir de $s$, construímos uma aproximação contínua $g: [0,1] \to \mathbb{R}$ substituindo as descontinuidades nos pontos $x_k$ por interpolações lineares (conexões trapezoidais) em vizinhanças $[x_k - \delta, x_k + \delta]$ suficientemente pequenas ($\delta > 0$). Garantindo que $g(x) \leq s(x)$ em todo o domínio e escolhendo $\delta$ tal que a perda de área sob os trapézios seja estritamente menor que $\frac{\epsilon}{2}$, obtemos uma função $g$ que satisfaz:
-	\begin{enumerate}
-		\item $g$ é contínua em $[0, 1]$;
-		\item $0 \leq g(x) \leq s(x) \leq f(x)$ para todo $x \in [0, 1]$;
-		\item $\displaystyle \int_0^1 (s(x) - g(x)) \, dx < \frac{\epsilon}{2} \implies \int_0^1 s(x) \, dx < \int_0^1 g(x) \, dx + \frac{\epsilon}{2}$.
-	\end{enumerate}
-
-	Encadeando as desigualdades obtidas:
-	\begin{align}
-	\underline{\int_0^1} f(x) \, dx &< L(f, P) + \frac{\epsilon}{2} \\
-	&= \int_0^1 s(x) \, dx + \frac{\epsilon}{2} \\
-	&< \left(\int_0^1 g(x) \, dx + \frac{\epsilon}{2}\right) + \frac{\epsilon}{2} \\
-	&= \int_0^1 g(x) \, dx + \epsilon
-	\end{align}
-
-	Conclui-se que existe uma função contínua $g: [0,1] \to \mathbb{R}$ satisfazendo $0 \leq g(x) \leq f(x)$ para todo $x \in [0,1]$ tal que:
-	\begin{align}
-	\underline{\int_0^1} f(x) \, dx \leq \int_0^1 g(x) \, dx + \epsilon
-	\end{align}
-	\end{solution}
-
+	\titledquestion{Serão apenas dois caminhos?}[3]
+		Considere o nosso espaço de medida usual $X=\mathbb{R}$, e pensemos nas exigências "sensatas" que gostaríamos de impor a uma medida $\mu:\mathcal{P}(X)\longrightarrow[0,\infty]$, isto é, uma função de conjunto que generalize a noção intuitiva de comprimento ou volume. Não é absurdo dizer que estas seriam:
+		\begin{itemize}
+			\item $\mu$ é uma função que associa a qualquer subconjunto $E\subseteq\mathbb{R}$ um número real não-negativo $\mu(E)\in[0,\infty]$;
+			\item $\mu(I)=l(I)$ para todo intervalo $I\subset\mathbb{R}$, assim generalizando o conceito de comprimento;
+			\item $\mu$ é aditiva enumerável, ou seja, $\mu\left(\bigcup_{k=1}^{\infty}A_{k}\right)=\sum_{k=1}^{\infty}\mu(A_{k})$ para toda sequência de conjuntos disjuntos $\{A_{k}\}_{k=1}^{\infty}\subset\mathcal{P}(\mathbb{R})$;
+			\item $\mu$ é translacionalmente invariante, ou seja, $\mu(E+x)=\mu(E)$ para todo $E\subseteq\mathbb{R}$ e todo $x\in\mathbb{R}$.
+		\end{itemize}
+		Importante destacar que exigimos a aditividade enumerável com o propósito de provar resultados envolvendo limites, como o Teorema da Convergência Dominada, que é um dos pilares da Análise Matemática.
 		
-	\part O item anterior pode ser usado para provar o lema a seguir, no entanto, por ser uma prova trabalhosa apenas assuma o seguinte resultado:
-	\begin{lemma}
-	Se $f_n$ é uma sequência decrescente de funções limitadas em $[0,1]$ que converge pontualmente para $0$, então \begin{align}
-	\lim_{n \to \infty} \underline{\int_{0}^{1}} f_n(x) \, dx = 0 
-	\end{align} 
-	\end{lemma}	
-	e a partir disso, prove o \textbf{Teorema da convergência dominada de Arzela} para sequências monotônicas (\textit{Dica: Defina uma função auxíliar $g_n$ e use o lema acima}). 
-	\begin{solution}
-	Para tal, podemos assumir sem perda de generalidade que $0 \leq f_n(x) \leq M$ para todo $x \in [0,1]$ e todo $n \in \mathbb{N}$ e que $\lim_{n \to \infty} f_n(x) = 0$ para todo $x \in [0,1]$ (caso contrário, basta definir $g_n(x) = f_n(x) - f(x)$). \\ 
-	Para todo $n \in \mathbb{N}$ e todo $x \in [0,1]$, definimos a função auxiliar
-	\begin{align}
-	h_n(x) = \sup_{k \geq n} f_k(x)
-	\end{align}
-	então $0 \leq f_n(x) \leq h_n(x)$ para todo $x \in [0,1]$ e todo $n \in \mathbb{N}$, e a sequência $\{h_n\}$ é decrescente e converge pontualmente para $0$. Portanto, pelo lema acima, temos que
-	\begin{align}
-	\lim_{n \to \infty} \underline{\int_{0}^{1}} h_n(x) \, dx = 0
-	\end{align}
-	Como $f_n(x) \leq h_n(x)$, temos que
-	\begin{align}
-	0 \leq \lim_{n \to \infty} \int_{0}^{1} f_n(x) \, dx \leq \lim_{n \to \infty}\underline{\int_{0}^{1}} h_n(x) \, dx	= 0
-	\end{align}
-	O que completa a prova.
-	\end{solution}
-\end{parts}
+		O que veremos a seguir é que tais exigências são mutuamente incompatíveis, não existindo nenhuma função $\mu$ que satisfaça todas elas.
 
-\end{questions}
+	\begin{parts}
+		\part Comecemos com a medida exterior $\mu^{*}:\mathcal{P}(\mathbb{R})\longrightarrow[0,\infty]$ definida na folha de cola. Mostre que, assumindo o Axioma da Escolha, existem dois conjuntos $V_{1},V_{2}\subset\mathbb{R}$ (construídos a partir do conjunto de Vitali) tais que $\mu^{*}(V_{1}\cup V_{2})\neq\mu^{*}(V_{1})+\mu^{*}(V_{2})$.
+		\part Releia sua prova do fato anterior, quais propriedades da medida exterior $\mu^{*}$ foram utilizadas? Estas são as mesmas que exigimos para a função $\mu$ que generaliza o comprimento?
+		\part Seja $\mu:\mathcal{P}(\mathbb{R})\longrightarrow[0,\infty]$ uma função que satisfaz todas as exigências listadas no enunciado da questão. Mostre que $\mu(\emptyset)=0$.
+		\part Mostre que se $A\subseteq B$ então $\mu(A)\le\mu(B)$ (\textit{dica: escreva $B$ como união de uma sequência disjunta de conjuntos e utilize a aditividade enumerável}).
+		\part $\mu$ é claramente subaditiva enumerável, pois é aditiva enumerável. A partir dos fatos anteriores, por que $\mu$ não pode existir? (\textit{dica: utilize o conjunto de Vitali $V$ e a subaditividade enumerável para chegar a uma contradição}).
+		\begin{reflection}
+			Perceba que como consequência, temos que abrir mão de pelo menos uma dessas exigências. A segunda e quarta exigência são essenciais para que a função $\mu$ generalize o comprimento (apesar de existirem medidas as quais não as satisfazem, estas não estão relacionadas a noções de comprimento, por exemplo medidas de probabilidade).
+
+			Assim, precisamos abrir mão da primeira ou da terceira exigência. O interessante é que ao abandonar a capacidade de medir todos os subconjuntos do nosso espaço, podemos retirar justamente os subconjuntos problemáticos à aditividade enumerável, e assim construir uma medida que satisfaça o máximo das exigências desejadas.
+		\end{reflection}
+	\end{parts}
+
+\newpage
+	\titledquestion{Questão 2: O Filtro de Carathéodory e a "Gordura" da Subaditividade}[3]
+		Seja $\mu^{*}$ uma medida exterior em um espaço $X$. Vimos que tentar medir todos os subconjuntos de $X$ quebra a aditividade. O critério de Carathéodory resolve isso definindo a família $\mathcal{M}_{\mu^{*}}$ de conjuntos mensuráveis: $E \in \mathcal{M}_{\mu^{*}}$ se, e somente se, para todo conjunto de teste $A\subseteq X$,
+		\begin{align}
+		\mu^{*}(A)=\mu^{*}(A\cap E)+\mu^{*}(A\cap E^{c}).
+		\end{align}
+		Vamos investigar como essa equação filtra os conjuntos "mal comportados" e resgata a aditividade.
+
+	\begin{parts}
+		\part Mostre que $\emptyset,X\in\mathcal{M}_{\mu^{*}}$.
+		\part Mostre que se $E\in\mathcal{M}_{\mu^{*}}$, então $E^{c}\in\mathcal{M}_{\mu^{*}}$. Suponha que $E,F\in\mathcal{M}_{\mu^{*}}$ são disjuntos. Mostre que
+		\begin{align}
+		\mu^{*}(A)=\mu^{*}(A\cap E)+\mu^{*}(A\cap F)+\mu^{*}(A\setminus(E\cup F)).
+		\end{align}
+		A partir disso deduza que o critério de Carathéodory recupera aditividade finita, isto é
+		\begin{align}
+		\mu^{*}(E\cup F)=\mu^{*}(E)+\mu^{*}(F).
+		\end{align}
+		\part Seja $\{E_{k}\}_{k=1}^{\infty}\subseteq\mathcal{M}_{\mu^{*}}$ uma sequência de conjuntos disjuntos. Mostre que
+		\begin{align}
+		\mu^{*}\left(\bigcup_{k=1}^{\infty}E_{k}\right)=\sum_{k=1}^{\infty}\mu^{*}(E_{k}).
+		\end{align}
+		\part Mostre que $\mathcal{M}_{\mu^{*}}$ é uma $\sigma$-álgebra. A partir disso, conclua que a restrição da medida exterior $\mu^{*}$ à $\sigma$-álgebra $\mathcal{M}_{\mu^{*}}$ é uma medida.
+		\begin{reflection}
+			O critério de Carathéodory age como um bisturi: ele remove da nossa família de conjuntos exatamente aqueles cujas fronteiras geram a "gordura" da subaditividade estrita. Tal capacidade é natural ao notar que a exigência feita pelo critério é que os conjuntos serão mensuráveis segundo Carathéodory caso ao serem divididos, as medidas de cada parte "recompõem" a medida do todo, e de mesma forma ao unir uma família enumerável destes conjuntos a aditividade é preservada.
+		\end{reflection}
+	\end{parts}
+
+\newpage
+	\titledquestion{Questão 3: O Teorema de Extensão de Carathéodory}[3]
+		Até agora começamos com uma medida exterior definida sobre todos os subconjuntos e descobrimos seu domínio natural de aditividade para construir uma medida sobre uma $\sigma$-álgebra. Nosso objetivo nessa questão é mostrar que a abordagem dual, centrada em pré-medidas, também leva a uma medida sobre uma $\sigma$-álgebra através do Teorema de extensão de Carathéodory.
+
+		Tomemos $X=\mathbb{R}$ e seja $\mathcal{A}\subset\mathcal{P}(X)$ a álgebra formada pela união finita de intervalos semi-abertos $[a, b)$ disjuntos, com $a, b\in\mathbb{R}$. Definimos a função $\mu_{0}:\mathcal{A}\longrightarrow[0,\infty]$ por
+		\begin{align}
+		\mu_{0}\left(\bigcup_{k=1}^{n}[a_{k},b_{k})\right)=\sum_{k=1}^{n}(b_{k}-a_{k}).
+		\end{align}
+
+	\begin{parts}
+		\part Mostre que $\mu_{0}$ é uma pré-medida, ou seja, que satisfaz as propriedades de aditividade enumerável e $\mu_{0}(\emptyset)=0$ (O domínio é pequeno o suficiente para isso funcionar?).
+		\part Use a pré-medida $\mu_{0}$ para construir uma função sobre todos os subconjuntos de $\mathbb{R}$:
+		\begin{align}
+		\mu^{*}(A)=\inf\left\{\sum_{k=1}^{\infty}\mu_{0}(E_{k}) : E_{k}\in\mathcal{A}, \, A\subset\bigcup_{k=1}^{\infty}E_{k}\right\}
+		\end{align}
+		Mostre que $\mu^{*}$ é uma medida exterior. (\textit{Dica: A monotonicidade e subaditividade contável de $\mu^{*}$ seguem das propriedades de $\mu_{0}$ e da definição de $\mu^{*}$ como um ínfimo.})
+		\part Mostre que
+		\begin{align}
+		\mu^{*}(E)=\mu_{0}(E) \quad \text{para todo } E\in\mathcal{A}.
+		\end{align}
+		(\textit{Dica: A cota superior $\mu^{*}(E)\le\mu_{0}(E)$ é imediata cobrindo $E$ com ele mesmo.})
+		\part Mostre que a restrição da medida exterior $\mu^{*}$ à $\sigma$-álgebra $\mathcal{M}_{\mu^{*}}$ é uma medida que estende a pré-medida $\mu_{0}$.
+		\begin{reflection}
+			Perceba o que fizemos neste último exercício: começamos com uma pré-medida $\mu_{0}$ definida sobre uma álgebra de conjuntos $\mathcal{A}$, e construímos uma medida exterior $\mu^{*}$ que estende $\mu_{0}$ a todos os subconjuntos de $X$. Em seguida, aplicamos o critério de Carathéodory para identificar a $\sigma$-álgebra $\mathcal{M}_{\mu^{*}}$ de conjuntos mensuráveis, sobre a qual a medida exterior se comporta como uma verdadeira medida. Assim, conseguimos estender a pré-medida inicial para uma medida completa sobre uma $\sigma$-álgebra, preservando as propriedades desejadas. Esse é o conteúdo do Teorema de Extensão de Carathéodory, que garante que qualquer pré-medida pode ser estendida a uma medida completa sobre uma $\sigma$-álgebra através de uma extensão para uma medida externa.
+		\end{reflection}
+	\end{parts}
+
+	\titledquestion{Quasi-equivalência de funções mensuráveis}[1]
+		Seja $(X, \mathcal{M}, \mu)$ um espaço de medida completo e $f,g:X\rightarrow\mathbb{R}$ funções de $X$ nos reais. Prove que se $f=g$ $\mu$-quase em todo lugar, então $f$ é mensurável se, e somente se, $g$ é mensurável.
+	\end{questions}
 \end{document}
+```[cite: 1, 2, 3, 4, 5]

@@ -2,13 +2,12 @@
 
 \documentclass[answers, reflections]{padajar-pset}
 
-
 % Required document information
 \date         {2026.2}
 \classnum     {FMA 322}
 \classname    {Física Matemática III}
-\assignment   {Lista 3}
-\pdftitle     {FMA 322 - Lista 3}
+\assignment   {Lista 2}
+\pdftitle     {FMA 322 - Lista 2}
 
 % \professors, \collaborators, can be
 %		- undefined (and will not be printed)
@@ -17,63 +16,166 @@
 
 \professors   {Ricardo Correa da Silva}
 
-
+\usepackage{amsthm}
 \usepackage{lipsum}
-\usepackage{amsmath, amssymb, amsthm}
-\usepackage[portuguese]{babel}
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}[section]
-\newtheorem*{definition*}{Definition}
+\newtheorem{definition}{Definition}
+
+
 \begin{document}
-\begin{questions}
-    \titledquestion{Valor Principal de Cauchy}[3]
-    Defina o funcional $\operatorname{vp}: \mathcal{D}(\mathbb{R}) \to \mathbb{C}$ por
-    \[
-        \operatorname{vp}(f) = \lim_{\epsilon \to 0^+} \int_{\mathbb{R} \setminus [-\epsilon, \epsilon]} \frac{f(x)}{x} \, \mathrm{d}x,
-    \]
-    denominado \textit{valor principal de Cauchy} (também denotado por $\operatorname{vp}\!\left(\frac{1}{x}\right)$).
-    \begin{parts}
-        \part Mostre que $\operatorname{vp}(f) = \int_0^\infty \frac{f(x) - f(-x)}{x} \, \mathrm{d}x$ para todo $f \in \mathcal{D}(\mathbb{R})$ e use essa identidade para mostrar que o limite existe e é finito.
-        \part Prove que $\operatorname{vp} \in \mathcal{D}'(\mathbb{R})$, ou seja, que o funcional é linear e sequencialmente contínuo.
-        \part Mostre que $\operatorname{vp}$ não é uma distribuição regular, isto é, que não existe $g \in L^1_{\text{loc}}(\mathbb{R})$ tal que $\operatorname{vp}(f) = \int_{\mathbb{R}} g(x) f(x) \, \mathrm{d}x$ para todo $f \in \mathcal{D}(\mathbb{R})$.
-    \end{parts}
+	\section*{De Dentro para Fora ou de Fora para Dentro? A Construção de Medidas}
+Ao tentarmos estender a noção intuitiva de volume ou comprimento para subconjuntos de um espaço abstrato $X$, deparamo-nos com um dilema estrutural fundamental: por onde devemos começar?
 
-    \titledquestion{Distribuições com Derivada Nula}[3]
-    Seja $I := (a,b) \subset \mathbb{R}$ um intervalo aberto e seja $\phi \in \mathcal{D}'(I)$ uma distribuição com $\phi' = 0$. Mostre que $\phi$ é uma distribuição constante, ou seja, que existe $c \in \mathbb{C}$ tal que $\phi(f) = c \int_I f(x) \, \mathrm{d}x$ para todo $f \in \mathcal{D}(I)$. Para tal, siga os passos abaixo (lembrando que $\mathcal{D}(I)$ coincide como conjunto com $\mathcal{C}^{\infty}_c(I)$, o espaço das funções infinitamente diferenciáveis com suporte compacto em $I$):
-    \begin{parts}
-        \part Seja $f \in \mathcal{C}^{\infty}_c(I)$. Mostre que existe $g \in \mathcal{C}^{\infty}_c(I)$ tal que $g' = f$ se, e somente se, $\int_I f(x) \, \mathrm{d}x = 0$.
-        \part Seja $h \in \mathcal{C}^{\infty}_c(I)$ uma função fixada tal que $\int_I h(x) \, \mathrm{d}x = 1$. Mostre que, para todo $f \in \mathcal{C}^{\infty}_c(I)$, existe $g \in \mathcal{C}^{\infty}_c(I)$ tal que $g' = \left(\int_I f(x) \, \mathrm{d}x\right) h - f$.
-        \part Use os itens anteriores para concluir que $\phi(f) = c \int_I f(x) \, \mathrm{d}x$ para todo $f \in \mathcal{C}^{\infty}_c(I)$, onde $c := \phi(h)$.
-    \end{parts}
+Historicamente e conceitualmente, a teoria da medida oferece dois caminhos antagônicos, mas complementares:
+\begin{enumerate}
+    \item \textbf{A abordagem "de dentro para fora" (via Pré-Medidas):} Começamos com uma família simples de blocos fundamentais bem comportados, mas que não englobam todos os subconjuntos de $X$, onde o volume é intuitivo e satisfaz aditividade finita ou enumerável. O desafio aqui não é a aditividade, mas o domínio: como expandir $\mu_{0}$ para uma família de subconjuntos rica o bastante para a análise matemática sem perder a consistência?
+    \item \textbf{A abordagem "de fora para dentro" (via Medidas Exteriores):} Abrangemos todo o espaço definindo uma função de conjunto $\mu^{*}:\mathcal{P}(X)\longrightarrow[0,\infty]$ por coberturas mínimas. O domínio é irrestrito, ou seja, engloba todos os subconjuntos de $X$, mas o preço cobrado é alto: a aditividade é degradada para mera subaditividade enumerável $\left(\mu^{*}\left(\bigcup A_{n}\right) \le \sum \mu^{*}(A_{n})\right)$.
+\end{enumerate}
 
-    \titledquestion{Derivadas de Distribuições Comuns}[2]
-    Calcule as derivadas no sentido das distribuições das distribuições regulares definidas pelas seguintes funções:
-    \begin{parts}
-        \part Função degrau de Heaviside $H(x)$, definida por $H(x) = 0$ se $x < 0$ e $H(x) = 1$ se $x \geq 0$.
-        \part $f(x) = |x|$.
-        \part $f(x) = \operatorname{sgn}(x)$, definida por $\operatorname{sgn}(x) = -1$ se $x < 0$, $\operatorname{sgn}(x) = 0$ se $x = 0$ e $\operatorname{sgn}(x) = 1$ se $x > 0$.
-    \end{parts}
+Para reconciliar essas duas filosofias, Constantin Carathéodory introduziu o critério de corte: um conjunto $E\subseteq X$ é dito $\mu^{*}$-mensurável (segundo Carathéodory) se, para todo "conjunto de teste" $A\subseteq X$,
+\begin{align}
+\mu^{*}(A) = \mu^{*}(A\cap E) + \mu^{*}(A\cap E^{c}).
+\end{align}
 
-    
-    \titledquestion{Cálculo de Transformadas de Fourier}[2]
-    Adotando a convenção $\mathcal{F}(\varphi)(\xi) = \int_{\mathbb{R}} \varphi(x) e^{-i\xi x} \, \mathrm{d}x$ para $\varphi \in \mathcal{S}(\mathbb{R})$ (e sua extensão por dualidade a $\mathcal{S}'(\mathbb{R})$), calcule as seguintes transformadas de Fourier:
-    \begin{parts}
-        \part $\mathcal{F}(e^{-ax^2})$, para $a > 0$.
-        \part $\mathcal{F}(H)$, onde $H$ é a função de Heaviside.
-        \part $\mathcal{F}(\delta_0)$, onde $\delta_0$ é a distribuição delta de Dirac centrada na origem.
-    \end{parts}
+Por trás dessa definição de aparência inocente, esconde-se uma ideia profunda: a aditividade de uma medida exterior é recuperada, mas apenas para os conjuntos que respeitam o critério de Carathéodory. Em outras palavras, a subaditividade da medida exterior $\mu^{*}$ é "filtrada" por este critério, permitindo que apenas os conjuntos que não "quebram" a aditividade sejam considerados mensuráveis. Pode-se assim considerar o critério de Carathéodory como a ponte entre estes dois caminhos de construção de medidas.
 
+O objetivo deste estudo dirigido é entender a diferença entre essas duas abordagens (que vocês logo provarão que são as únicas possíveis!) e investigar como o critério de Carathéodory traz informação estrutural suficiente para excluir conjuntos que geram a falha da aditividade, mas sem restringir o domínio excessivamente.
 
-    \section*{Questão Extra!}
-    A seguinte questão é opcional e não será avaliada, mas \textbf{valerá 1 ponto adicional na média final das listas}. Recomendo que vocês tentem resolvê-la! 
+\newpage
+	\section*{Folha de "Cola" para o Estudo Dirigido}
+Para facilitar a vida de vocês, vou deixar aqui uma folha de cola com algumas definições e resultados que serão úteis para a resolução das questões.
 
-    \titledquestion{Distribuições Temperadas sem Crescimento Polinomial}
-    Seja $\mathcal{S}'(\mathbb{R})$ o espaço das distribuições temperadas e $\mathcal{D}'_{\text{reg}}(\mathbb{R})$ o espaço das distribuições regulares. Mostre que toda função contínua de crescimento polinomial — ou seja, toda $f \in \mathcal{C}(\mathbb{R})$ para a qual existem $C > 0$ e $N \in \mathbb{N}$ tais que $|f(x)| \leq C(1 + |x|^N)$ para todo $x \in \mathbb{R}$ — define um elemento em $\mathcal{S}'(\mathbb{R}) \cap \mathcal{D}'_{\text{reg}}(\mathbb{R})$, mas que a recíproca é falsa (exibindo um contraexemplo explícito). \\ 
-    \textit{Dica: Experimente a função $f(x) = e^{x} sin(e^x) = - \frac{d}{dx}(cos(e^x))$.}
-    
+A primeira delas é uma medida exterior específica nos reais, que será usada na Questão 1.
 
+\begin{definition}[Medida exterior; $l(\cdot)$]
+A medida exterior induzida $l(\cdot):\mathcal{P}(\mathbb{R})\longrightarrow[0,\infty]$ é definida por
+\begin{align}
+l(E) = \inf\left\{\sum_{k=1}^{\infty}l(I_{k}) : I_{1}, I_{2}, \dots \text{ são intervalos abertos tais que } E \subseteq \bigcup_{k=1}^{\infty} I_{k}\right\}
+\end{align}
+onde $l(I_{k})$ é o comprimento do intervalo $I_{k}$.
+\end{definition}
 
-\end{questions}
+Também deixarei as seguintes definições.
+
+\begin{definition}[Anel de conjuntos]
+Seja $X$ um conjunto. Uma família $\mathcal{A}\subset\mathcal{P}(X)$ é chamada de anel de conjuntos se satisfaz as seguintes propriedades:
+\begin{enumerate}
+    \item Se $E,F\in \mathcal{A}$ então $E\setminus F\in \mathcal{A}$;
+    \item Se $E,F\in \mathcal{A}$, então $E\cup F\in \mathcal{A}$.
+\end{enumerate}
+Se além dessas propriedades, $\mathcal{A}$ também satisfaz que $X\in \mathcal{A}$ então $\mathcal{A}$ é fechada sob uniões e diferenças finitas e é chamada de álgebra de conjuntos.
+\end{definition}
+
+\begin{definition}[$\sigma$-álgebra]
+Seja $X$ um conjunto. Um anel de conjuntos $\mathcal{A}\subset\mathcal{P}(X)$ é uma $\sigma$-álgebra se além das propriedades de anel, também for fechada sob uniões e interseções enumeráveis.
+\end{definition}
+
+\begin{definition}[Medida exterior]
+Seja $X$ um conjunto. Uma medida exterior é uma função $|\cdot|:\mathcal{P}(X)\longrightarrow[0,\infty]$ que satisfaz:
+\begin{enumerate}
+    \item $|\emptyset|=0$;
+    \item Para qualquer sequência de conjuntos $\{E_{k}\}_{k=1}^{\infty}\subseteq\mathcal{P}(X)$, temos que
+    \begin{align}
+    \left|\bigcup_{k=1}^{\infty}E_{k}\right| \le \sum_{k=1}^{\infty}|E_{k}|.
+    \end{align}
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Pré-medida]
+Seja $X$ um conjunto e $\mathcal{A}\subset\mathcal{P}(X)$ uma álgebra de conjuntos. Uma função $\mu_{0}:\mathcal{A}\longrightarrow[0,\infty]$ é chamada de pré-medida se satisfaz:
+\begin{enumerate}
+    \item $\mu_{0}(\emptyset)=0$;
+    \item Para qualquer sequência contável (ou finita) de conjuntos disjuntos $\{E_{k}\}_{k=1}^{\infty}$ tal que sua união está em $\mathcal{A}$, temos que
+    \begin{align}
+    \mu_{0}\left(\bigcup_{k=1}^{\infty}E_{k}\right) = \sum_{k=1}^{\infty}\mu_{0}(E_{k}).
+    \end{align}
+\end{enumerate}
+Assim, o que falta para uma pré-medida se tornar uma medida é estar definida numa $\sigma$-álgebra.
+\end{definition}
+
+\newpage
+	\begin{questions}
+	\titledquestion{Serão apenas dois caminhos?}[3]
+		Considere o nosso espaço de medida usual $X=\mathbb{R}$, e pensemos nas exigências "sensatas" que gostaríamos de impor a uma medida $\mu:\mathcal{P}(X)\longrightarrow[0,\infty]$, isto é, uma função de conjunto que generalize a noção intuitiva de comprimento ou volume. Não é absurdo dizer que estas seriam:
+		\begin{itemize}
+			\item $\mu$ é uma função que associa a qualquer subconjunto $E\subseteq\mathbb{R}$ um número real não-negativo $\mu(E)\in[0,\infty]$;
+			\item $\mu(I)=l(I)$ para todo intervalo $I\subset\mathbb{R}$, assim generalizando o conceito de comprimento;
+			\item $\mu$ é aditiva enumerável, ou seja, $\mu\left(\bigcup_{k=1}^{\infty}A_{k}\right)=\sum_{k=1}^{\infty}\mu(A_{k})$ para toda sequência de conjuntos disjuntos $\{A_{k}\}_{k=1}^{\infty}\subset\mathcal{P}(\mathbb{R})$;
+			\item $\mu$ é translacionalmente invariante, ou seja, $\mu(E+x)=\mu(E)$ para todo $E\subseteq\mathbb{R}$ e todo $x\in\mathbb{R}$.
+		\end{itemize}
+		Importante destacar que exigimos a aditividade enumerável com o propósito de provar resultados envolvendo limites, como o Teorema da Convergência Dominada, que é um dos pilares da Análise Matemática.
+		
+		O que veremos a seguir é que tais exigências são mutuamente incompatíveis, não existindo nenhuma função $\mu$ que satisfaça todas elas.
+
+	\begin{parts}
+		\part Comecemos com a medida exterior $\mu^{*}:\mathcal{P}(\mathbb{R})\longrightarrow[0,\infty]$ definida na folha de cola. Mostre que, assumindo o Axioma da Escolha, existem dois conjuntos $V_{1},V_{2}\subset\mathbb{R}$ (construídos a partir do conjunto de Vitali) tais que $\mu^{*}(V_{1}\cup V_{2})\neq\mu^{*}(V_{1})+\mu^{*}(V_{2})$.
+		\part Releia sua prova do fato anterior, quais propriedades da medida exterior $\mu^{*}$ foram utilizadas? Estas são as mesmas que exigimos para a função $\mu$ que generaliza o comprimento?
+		\part Seja $\mu:\mathcal{P}(\mathbb{R})\longrightarrow[0,\infty]$ uma função que satisfaz todas as exigências listadas no enunciado da questão. Mostre que $\mu(\emptyset)=0$.
+		\part Mostre que se $A\subseteq B$ então $\mu(A)\le\mu(B)$ (\textit{dica: escreva $B$ como união de uma sequência disjunta de conjuntos e utilize a aditividade enumerável}).
+		\part $\mu$ é claramente subaditiva enumerável, pois é aditiva enumerável. A partir dos fatos anteriores, por que $\mu$ não pode existir? (\textit{dica: utilize o conjunto de Vitali $V$ e a subaditividade enumerável para chegar a uma contradição}).
+		\begin{reflection}
+			Perceba que como consequência, temos que abrir mão de pelo menos uma dessas exigências. A segunda e quarta exigência são essenciais para que a função $\mu$ generalize o comprimento (apesar de existirem medidas as quais não as satisfazem, estas não estão relacionadas a noções de comprimento, por exemplo medidas de probabilidade).
+
+			Assim, precisamos abrir mão da primeira ou da terceira exigência. O interessante é que ao abandonar a capacidade de medir todos os subconjuntos do nosso espaço, podemos retirar justamente os subconjuntos problemáticos à aditividade enumerável, e assim construir uma medida que satisfaça o máximo das exigências desejadas.
+		\end{reflection}
+	\end{parts}
+
+\newpage
+	\titledquestion{Questão 2: O Filtro de Carathéodory e a "Gordura" da Subaditividade}[3]
+		Seja $\mu^{*}$ uma medida exterior em um espaço $X$. Vimos que tentar medir todos os subconjuntos de $X$ quebra a aditividade. O critério de Carathéodory resolve isso definindo a família $\mathcal{M}_{\mu^{*}}$ de conjuntos mensuráveis: $E \in \mathcal{M}_{\mu^{*}}$ se, e somente se, para todo conjunto de teste $A\subseteq X$,
+		\begin{align}
+		\mu^{*}(A)=\mu^{*}(A\cap E)+\mu^{*}(A\cap E^{c}).
+		\end{align}
+		Vamos investigar como essa equação filtra os conjuntos "mal comportados" e resgata a aditividade.
+
+	\begin{parts}
+		\part Mostre que $\emptyset,X\in\mathcal{M}_{\mu^{*}}$.
+		\part Mostre que se $E\in\mathcal{M}_{\mu^{*}}$, então $E^{c}\in\mathcal{M}_{\mu^{*}}$. Suponha que $E,F\in\mathcal{M}_{\mu^{*}}$ são disjuntos. Mostre que
+		\begin{align}
+		\mu^{*}(A)=\mu^{*}(A\cap E)+\mu^{*}(A\cap F)+\mu^{*}(A\setminus(E\cup F)).
+		\end{align}
+		A partir disso deduza que o critério de Carathéodory recupera aditividade finita, isto é
+		\begin{align}
+		\mu^{*}(E\cup F)=\mu^{*}(E)+\mu^{*}(F).
+		\end{align}
+		\part Seja $\{E_{k}\}_{k=1}^{\infty}\subseteq\mathcal{M}_{\mu^{*}}$ uma sequência de conjuntos disjuntos. Mostre que
+		\begin{align}
+		\mu^{*}\left(\bigcup_{k=1}^{\infty}E_{k}\right)=\sum_{k=1}^{\infty}\mu^{*}(E_{k}).
+		\end{align}
+		\part Mostre que $\mathcal{M}_{\mu^{*}}$ é uma $\sigma$-álgebra. A partir disso, conclua que a restrição da medida exterior $\mu^{*}$ à $\sigma$-álgebra $\mathcal{M}_{\mu^{*}}$ é uma medida.
+		\begin{reflection}
+			O critério de Carathéodory age como um bisturi: ele remove da nossa família de conjuntos exatamente aqueles cujas fronteiras geram a "gordura" da subaditividade estrita. Tal capacidade é natural ao notar que a exigência feita pelo critério é que os conjuntos serão mensuráveis segundo Carathéodory caso ao serem divididos, as medidas de cada parte "recompõem" a medida do todo, e de mesma forma ao unir uma família enumerável destes conjuntos a aditividade é preservada.
+		\end{reflection}
+	\end{parts}
+
+\newpage
+	\titledquestion{Questão 3: O Teorema de Extensão de Carathéodory}[3]
+		Até agora começamos com uma medida exterior definida sobre todos os subconjuntos e descobrimos seu domínio natural de aditividade para construir uma medida sobre uma $\sigma$-álgebra. Nosso objetivo nessa questão é mostrar que a abordagem dual, centrada em pré-medidas, também leva a uma medida sobre uma $\sigma$-álgebra através do Teorema de extensão de Carathéodory.
+
+		Tomemos $X=\mathbb{R}$ e seja $\mathcal{A}\subset\mathcal{P}(X)$ a álgebra formada pela união finita de intervalos semi-abertos $[a, b)$ disjuntos, com $a, b\in\mathbb{R}$. Definimos a função $\mu_{0}:\mathcal{A}\longrightarrow[0,\infty]$ por
+		\begin{align}
+		\mu_{0}\left(\bigcup_{k=1}^{n}[a_{k},b_{k})\right)=\sum_{k=1}^{n}(b_{k}-a_{k}).
+		\end{align}
+
+	\begin{parts}
+		\part Mostre que $\mu_{0}$ é uma pré-medida, ou seja, que satisfaz as propriedades de aditividade enumerável e $\mu_{0}(\emptyset)=0$ (O domínio é pequeno o suficiente para isso funcionar?).
+		\part Use a pré-medida $\mu_{0}$ para construir uma função sobre todos os subconjuntos de $\mathbb{R}$:
+		\begin{align}
+		\mu^{*}(A)=\inf\left\{\sum_{k=1}^{\infty}\mu_{0}(E_{k}) : E_{k}\in\mathcal{A}, \, A\subset\bigcup_{k=1}^{\infty}E_{k}\right\}
+		\end{align}
+		Mostre que $\mu^{*}$ é uma medida exterior. (\textit{Dica: A monotonicidade e subaditividade contável de $\mu^{*}$ seguem das propriedades de $\mu_{0}$ e da definição de $\mu^{*}$ como um ínfimo.})
+		\part Mostre que
+		\begin{align}
+		\mu^{*}(E)=\mu_{0}(E) \quad \text{para todo } E\in\mathcal{A}.
+		\end{align}
+		(\textit{Dica: A cota superior $\mu^{*}(E)\le\mu_{0}(E)$ é imediata cobrindo $E$ com ele mesmo.})
+		\part Mostre que a restrição da medida exterior $\mu^{*}$ à $\sigma$-álgebra $\mathcal{M}_{\mu^{*}}$ é uma medida que estende a pré-medida $\mu_{0}$.
+		\begin{reflection}
+			Perceba o que fizemos neste último exercício: começamos com uma pré-medida $\mu_{0}$ definida sobre uma álgebra de conjuntos $\mathcal{A}$, e construímos uma medida exterior $\mu^{*}$ que estende $\mu_{0}$ a todos os subconjuntos de $X$. Em seguida, aplicamos o critério de Carathéodory para identificar a $\sigma$-álgebra $\mathcal{M}_{\mu^{*}}$ de conjuntos mensuráveis, sobre a qual a medida exterior se comporta como uma verdadeira medida. Assim, conseguimos estender a pré-medida inicial para uma medida completa sobre uma $\sigma$-álgebra, preservando as propriedades desejadas. Esse é o conteúdo do Teorema de Extensão de Carathéodory, que garante que qualquer pré-medida pode ser estendida a uma medida completa sobre uma $\sigma$-álgebra através de uma extensão para uma medida externa.
+		\end{reflection}
+	\end{parts}
+
+	\titledquestion{Quasi-equivalência de funções mensuráveis}[1]
+		Seja $(X, \mathcal{M}, \mu)$ um espaço de medida completo e $f,g:X\rightarrow\mathbb{R}$ funções de $X$ nos reais. Prove que se $f=g$ $\mu$-quase em todo lugar, então $f$ é mensurável se, e somente se, $g$ é mensurável.
+	\end{questions}
 \end{document}
-
-
+```[cite: 1, 2, 3, 4, 5]

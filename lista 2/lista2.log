@@ -1,10 +1,10 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.11.5)  15 NOV 2026 23:20
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Arch Linux) (preloaded format=xelatex 2026.12.1)  1 DEC 2026 17:11
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"/home/sasinhe/Documents/Apresentações/Listas Fismat III/lista 2/lista2"
-(/home/sasinhe/Documents/Apresentações/Listas Fismat III/lista 2/lista2.tex
+**"/home/sasabriny_pc/Documents/Listas-Fismat-III/lista 2/lista2"
+(/home/sasabriny_pc/Documents/Listas-Fismat-III/lista 2/lista2.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
 (./padajar-pset.cls
@@ -1791,59 +1791,35 @@ Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
 \g__lipsum_par_int=\count489
 \l__lipsum_a_int=\count490
 \l__lipsum_b_int=\count491
- (/usr/share/texmf-dist/tex/latex/lipsum/lipsum.ltd.tex)) (/usr/share/texmf-dist/tex/generic/babel/babel.sty
-Package: babel 2026/02/14 v26.3 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
-\babel@savecnt=\count492
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2078.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2080.
-LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2082.
-LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2083.
-LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2084.
-LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2086.
-LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2111.
-\U@D=\dimen416
-\l@unhyphenated=\language91
- (/usr/share/texmf-dist/tex/generic/babel/xebabel.def)
-\bbl@readstream=\read4
-\bbl@dirlevel=\count493
- (/usr/share/texmf-dist/tex/generic/babel/locale/pt/babel-portuguese.tex)
-Package babel Info: Importing font and identification data for portuguese
-(babel)             from babel-pt.ini. Reported on input line 4330.
- (/usr/share/texmf-dist/tex/generic/babel-portuges/portuguese.ldf
-Language: portuges 2026/01/24 v1.2u Portuguese support from the babel system
-Package babel Info: Making " an active character on input line 132.
-))
-\c@definition=\count494
+ (/usr/share/texmf-dist/tex/latex/lipsum/lipsum.ltd.tex))
+\c@definition=\count492
 LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 27.
- (./lista2.aux
-Package babel Info: 'portuguese' activates 'portuges' shorthands.
-(babel)             Reported on input line 17.
-)
+(Font)              scaled to size 10.0pt on input line 24.
+ (./lista2.aux)
 \openout1 = `lista2.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
 
-isodate: babel.sty has been loaded
+isodate: babel.sty, (n)german.sty have not been loaded
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
 *geometry* verbose mode - [ preamble ] result:
@@ -1879,72 +1855,73 @@ isodate: babel.sty has been loaded
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/IBMPlexSans(0)/m/n on input line 27.
+(Font)                  OT1/cmss/m/n --> TU/IBMPlexSans(0)/m/n on input line 24.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/IBMPlexSans(0)/b/n on input line 27.
+(Font)                  OT1/cmss/bx/n --> TU/IBMPlexSans(0)/b/n on input line 24.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/IBMPlexMono(0)/m/n on input line 27.
+(Font)                  OT1/cmtt/m/n --> TU/IBMPlexMono(0)/m/n on input line 24.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/IBMPlexMono(0)/b/n on input line 27.
-\c@lstlisting=\count495
+(Font)                  OT1/cmtt/m/n --> TU/IBMPlexMono(0)/b/n on input line 24.
+\c@lstlisting=\count493
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: threeparttable package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Option `colorlinks' set `true' on input line 27.
-Package hyperref Info: Link coloring ON on input line 27.
+Package hyperref Info: Option `colorlinks' set `true' on input line 24.
+Package hyperref Info: Link coloring ON on input line 24.
 (./lista2.out) (./lista2.out)
 \@outlinefile=\write4
 \openout4 = `lista2.out'.
 
 LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
-(Font)              scaled to size 14.4pt on input line 29.
+(Font)              scaled to size 14.4pt on input line 25.
 LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/b/n' will be
-(Font)              scaled to size 14.4pt on input line 29.
+(Font)              scaled to size 14.4pt on input line 25.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 29.
+(Font)              scaled to size 10.00107pt on input line 26.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 29.
+(Font)              scaled to size 7.00075pt on input line 26.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 29.
+(Font)              scaled to size 5.00053pt on input line 26.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 29.
+(Font)              scaled to size 9.99893pt on input line 26.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 29.
+(Font)              scaled to size 6.99925pt on input line 26.
 LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 29.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 29.
+(Font)              scaled to size 4.99947pt on input line 26.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 26.
  (/usr/share/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 29.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 26.
  (/usr/share/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for U+rsfs on input line 29.
+LaTeX Font Info:    Trying to load font information for U+rsfs on input line 26.
  (/usr/share/texmf-dist/tex/latex/jknapltx/ursfs.fd
 File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 )
-LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/it' will be
-(Font)              scaled to size 10.0pt on input line 34.
-LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 38.
-LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 38.
+LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/b/n' will be
+(Font)              scaled to size 10.0pt on input line 30.
 
-Overfull \hbox (11.35861pt too wide) in paragraph at lines 38--39
-[]\TU/IBMPlexSans(0)/m/n/10 Mostre que $[]$ não é uma distribuição regular, isto é, que não existe $[] [] [][][][][]$ tal que $[][][][] [] [][] [][][][][][][][] [][]$
+Overfull \hbox (3.0376pt too wide) in paragraph at lines 41--42
+[]\TU/IBMPlexSans(0)/m/n/10 O objetivo deste estudo dirigido é entender a diferença entre essas duas abordagens (que vocês logo provarão
  []
 
-LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/b/n' will be
-(Font)              scaled to size 10.0pt on input line 68.
 LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 71.
+(Font)              scaled to size 9.0pt on input line 43.
 [1
 
-] [2]
-This exam contains 5 questions with 12 parts, 0 subparts, and 0 subsubparts.
+]
+LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/it' will be
+(Font)              scaled to size 10.0pt on input line 49.
+LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
+(Font)              scaled to size 7.0pt on input line 53.
+LaTeX Font Info:    Font shape `TU/IBMPlexSans(0)/m/n' will be
+(Font)              scaled to size 5.0pt on input line 53.
+ [2] [3] [4] [5]
+This exam contains 4 questions with 13 parts, 0 subparts, and 0 subsubparts.
 This exam has a total of 10 points.
 This exam has a total of 0 bonus points.
 (./lista2.aux)
@@ -1956,12 +1933,12 @@ Package rerunfilecheck Info: File `lista2.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 46692 strings out of 468168
- 956316 string characters out of 5438844
- 1711271 words of memory out of 5000000
- 74661 multiletter control sequences out of 15000+600000
+ 45688 strings out of 470191
+ 937997 string characters out of 5479697
+ 1660718 words of memory out of 5000000
+ 73535 multiletter control sequences out of 15000+600000
  631570 words of font info for 121 fonts, out of 8000000 for 9000
- 1348 hyphenation exceptions out of 8191
- 146i,11n,159p,675b,2936s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 14 hyphenation exceptions out of 8191
+ 146i,11n,159p,886b,2936s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on lista2.pdf (2 pages).
+Output written on lista2.pdf (5 pages).
