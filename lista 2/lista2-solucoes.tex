@@ -2,7 +2,6 @@
 
 \documentclass[answers, reflections]{padajar-pset}
 
-
 % Required document information
 \date         {2026.2}
 \classnum     {FMA 322}
@@ -17,11 +16,13 @@
 
 \professors   {Ricardo Correa da Silva}
 
-
+\usepackage{amsthm}
 \usepackage{lipsum}
+\newtheorem{definition}{Definition}
+
 
 \begin{document}
-	\section*{De Dentro para Fora ou de Fora para Dentro? A Construção de Medidas}
+\section*{De Dentro para Fora ou de Fora para Dentro? A Construção de Medidas}
 Ao tentarmos estender a noção intuitiva de volume ou comprimento para subconjuntos de um espaço abstrato $X$, deparamo-nos com um dilema estrutural fundamental: por onde devemos começar?
 
 Historicamente e conceitualmente, a teoria da medida oferece dois caminhos antagônicos, mas complementares:
@@ -68,7 +69,7 @@ Se além dessas propriedades, $\mathcal{A}$ também satisfaz que $X\in \mathcal{
 Seja $X$ um conjunto. Um anel de conjuntos $\mathcal{A}\subset\mathcal{P}(X)$ é uma $\sigma$-álgebra se além das propriedades de anel, também for fechada sob uniões e interseções enumeráveis.
 \end{definition}
 
-\begin{definition}[Medida exterior]
+\begin{definition}[Medida exterior] \label{def:medida_exterior}
 Seja $X$ um conjunto. Uma medida exterior é uma função $|\cdot|:\mathcal{P}(X)\longrightarrow[0,\infty]$ que satisfaz:
 \begin{enumerate}
     \item $|\emptyset|=0$;
@@ -91,6 +92,16 @@ Seja $X$ um conjunto e $\mathcal{A}\subset\mathcal{P}(X)$ uma álgebra de conjun
 Assim, o que falta para uma pré-medida se tornar uma medida é estar definida numa $\sigma$-álgebra.
 \end{definition}
 
+
+
+
+
+% ----------------------------------------------------------------------------------------------------
+
+
+
+
+
 \newpage
 	\begin{questions}
 	\titledquestion{Serão apenas dois caminhos?}[3]
@@ -107,10 +118,77 @@ Assim, o que falta para uma pré-medida se tornar uma medida é estar definida n
 
 	\begin{parts}
 		\part Comecemos com a medida exterior $\mu^{*}:\mathcal{P}(\mathbb{R})\longrightarrow[0,\infty]$ definida na folha de cola. Mostre que, assumindo o Axioma da Escolha, existem dois conjuntos $V_{1},V_{2}\subset\mathbb{R}$ (construídos a partir do conjunto de Vitali) tais que $\mu^{*}(V_{1}\cup V_{2})\neq\mu^{*}(V_{1})+\mu^{*}(V_{2})$.
+		\begin{solution}
+			Primeiro, construemos o conjunto de Vitali $V$. Defina no intervalo $[0,1]$ a relação de equivalência:
+			\begin{align}
+				x ~ y \quad \text{se, e somente se, } x-y\in\mathbb{Q}.
+			\end{align}
+			Essa relação particiona o intervalo $[0,1]$ em classes de equivalência disjuntas (prove!). Usando o Axioma da Escolha, escolhemos um representante de cada classe de equivalência e formamos o conjunto $V$ com esses representantes. Por construção, $V$ contém exatamente um elemento de cada classe de equivalência.\\
+
+			Agora seja $\{q_k\}_{k \in \mathbb{N}}$ uma enumeração dos racionais dentro do intervalo $[-1,1]$. Para cada racional $q_k$, definimos o conjunto $V_k = V + q_k = \{v + q_k : v \in V\}$. Cada $V_k$ é uma translação de $V$ e, portanto, $\mu^{*}(V_k) = \mu^{*}(V)$.\\
+
+			Duas outras propriedades importantes são:
+			\begin{enumerate}
+				\item Os conjuntos $V_k$ são disjuntos entre si. Se $V_i \cap V_j \neq \emptyset$ para $i \neq j$, então existiriam $v_i, v_j \in V$ tais que $v_i + q_i = v_j + q_j$, implicando que $v_i - v_j = q_j - q_i \in \mathbb{Q}$, o que contradiz a construção de $V$ (pois $v_i$ e $v_j$ seriam da mesma classe de equivalência).
+				\item O conjunto $\bigcup_{k=1}^{\infty} V_k$ cobre o intervalo $[0,1]$ e está incluso em $[-1,2]$. Para tal, note que para qualquer $x \in [0,1]$, existe um $v \in V$ e um $q_k \in \mathbb{Q} \cap [-1,1]$ tal que $x = v + q_k$ (por construção do conjunto de Vitali!), garantindo que $x \in V_k$ para algum $k$. O fato de que $\bigcup_{k=1}^{\infty} V_k \subseteq [-1,2]$ é trivial, pois cada $V_k$ é uma translação de $V \subset [0,1]$ por um racional em $[-1,1]$. 
+			\end{enumerate}
+			Portanto vale a cadeia de inclusões:
+			\begin{align}
+				[0,1] \subseteq \bigcup_{k=1}^{\infty} V_k \subseteq [-1,2].
+			\end{align}
+			Agora, aplicando a subaditividade da medida exterior $\mu^{*}$, temos:
+			\begin{align}
+				\mu^{*}([0,1]) \leq \mu^{*}\left(\bigcup_{k=1}^{\infty} V_k\right) \leq \sum_{k=1}^{\infty} \mu^{*}(V_k) = \sum_{k=1}^{\infty} \mu^{*}(V).
+			\end{align}
+			Se $\mu^{*}(V) = 0$, então a invariância tranlacional implicaria em $1 \leq \sum_{k=1}^{\infty} \mu^{*}(V_k) = 0$, absurdo. Logo , $\mu^{*}(V) > 0$.\\
+			Agora considere as uniões parciais $U_n = \bigcup_{k=1}^{n} V_k$. Suponha que a medida exterior fosse finitamente aditiva, então teríamos:
+			\begin{align}
+				\mu^{*}(U_n) = \sum_{k=1}^{n} \mu^{*}(V_k) = n \cdot \mu^{*}(V) \leq \mu^{*}([-1,2]) = 3.
+			\end{align}	
+			Isso necessariamente implicaria que $\mu^{*}(V) <= 3/n$ para todo $n$, e portanto $\mu^{*}(V) = 0$, o que é uma contradição.\\ 
+			Logo, a medida exterior $\mu^{*}$ não é aditiva enumerável e falha para alguma união finita de conjuntos disjuntos da forma $V_k$. A partir de tal coleção de conjuntos disjuntos, podemos escolher dois conjuntos $V_1$ e $V_2$ tais que $\mu^{*}(V_1 \cup V_2) \neq \mu^{*}(V_1) + \mu^{*}(V_2)$, como desejado.
+		\end{solution}
+
 		\part Releia sua prova do fato anterior, quais propriedades da medida exterior $\mu^{*}$ foram utilizadas? Estas são as mesmas que exigimos para a função $\mu$ que generaliza o comprimento?
+		\begin{solution}
+		
+			Na prova do item anterior, utilizamos as seguintes propriedades da medida exterior $\mu^{*}$:
+			\begin{enumerate}
+				\item \textbf{Subaditividade enumerável:} A medida exterior satisfaz a desigualdade $\mu^{*}\left(\bigcup_{k=1}^{\infty} E_k\right) \leq \sum_{k=1}^{\infty} \mu^{*}(E_k)$ para qualquer sequência de conjuntos $\{E_k\}$.
+				\item \textbf{Invariância translacional:} A medida exterior é invariante sob translações, ou seja, $\mu^{*}(E + x) = \mu^{*}(E)$ para todo conjunto $E$ e todo $x \in \mathbb{R}$.
+				\item \textbf{Não-negatividade:} A medida exterior é não-negativa, ou seja, $\mu^{*}(E) \geq 0$ para todo conjunto $E$.
+				\item \textbf{Medida de intervalos:} A medida exterior coincide com o comprimento dos intervalos, ou seja, $\mu^{*}(I) = l(I)$ para qualquer intervalo $I$.
+			\end{enumerate}
+			Essas propriedades \textbf{não} são as mesmas que exigimos para a função $\mu$ que generaliza o comprimento. Especificamente, a diferença está na aditividade enumerável e na imposição que $\mu^*(\emptyset) = 0$ feita na definição da medida exterior (\ref{def:medida_exterior}). No entanto, como veremos nos próximos items tais diferenças não existem realmente, pois as propriedades de $\mu$ que generalizam o comprimento implicam na subaditividade enumerável e na condição $\mu(\emptyset) = 0$. 
+		\end{solution}
 		\part Seja $\mu:\mathcal{P}(\mathbb{R})\longrightarrow[0,\infty]$ uma função que satisfaz todas as exigências listadas no enunciado da questão. Mostre que $\mu(\emptyset)=0$.
+		\begin{solution}
+			
+			Para mostrar que $\mu(\emptyset) = 0$, consideremos a aditividade enumerável da medida $\mu$. Tomemos a sequência de conjuntos disjuntos $\{A_k\}$ onde $A_1 = \emptyset$ e $A_k = \emptyset$ para todo $k > 1$. Então, temos:
+			\begin{align}
+				\mu\left(\bigcup_{k=1}^{\infty} A_k\right) = \mu(\emptyset) = \sum_{k=1}^{\infty} \mu(A_k) = \sum_{k=1}^{\infty} \mu(\emptyset).
+			\end{align}
+			Se $\mu(\emptyset) > 0$, então o lado direito seria infinito, o que é uma contradição, pois $\mu(\emptyset)$ deve ser finito. Portanto, a única possibilidade consistente é que $\mu(\emptyset) = 0$.
+		\end{solution}
 		\part Mostre que se $A\subseteq B$ então $\mu(A)\le\mu(B)$ (\textit{dica: escreva $B$ como união de uma sequência disjunta de conjuntos e utilize a aditividade enumerável}).
+		\begin{solution}
+			Seja $A \subseteq B$. Podemos escrever $B$ como a união disjunta de $A$ e do conjunto complementar de $A$ em relação a $B$, ou seja:
+			\begin{align}
+				B = A \cup (B \setminus A).
+			\end{align}
+			Como $A$ e $B \setminus A$ são disjuntos, aplicando a aditividade enumerável da medida $\mu$, temos:
+			\begin{align}
+				\mu(B) = \mu(A) + \mu(B \setminus A).
+			\end{align}
+			Como $\mu(B \setminus A) \geq 0$ (pela	 não-negatividade da medida), segue que:
+			\begin{align}
+				\mu(B) \geq \mu(A).
+			\end{align}
+		\end{solution}
 		\part $\mu$ é claramente subaditiva enumerável, pois é aditiva enumerável. A partir dos fatos anteriores, por que $\mu$ não pode existir? (\textit{dica: utilize o conjunto de Vitali $V$ e a subaditividade enumerável para chegar a uma contradição}).
+		\begin{solution}
+			A função $\mu$ satisfaz todas as propriedades usadas na construção do conjunto de Vitali $V$ no item (a). Logo, podemos aplicar o mesmo raciocínio para mostrar que a medida de $V$ não pode ser consistente com a aditividade enumerável.
+		\end{solution}
 	\end{parts}
 
 \newpage
@@ -123,6 +201,17 @@ Assim, o que falta para uma pré-medida se tornar uma medida é estar definida n
 
 	\begin{parts}
 		\part Mostre que $\emptyset,X\in\mathcal{M}_{\mu^{*}}$.
+		\begin{solution}
+			Para $A = \emptyset$, temos:
+			\begin{align}
+				\mu^{*}(\emptyset) = 0 = \mu^{*}(\emptyset \cap E) + \mu^{*}(\emptyset \cap E^c) = 0 + 0.
+			\end{align}
+			Para $A = X$, temos:
+			\begin{align}
+				\mu^{*}(X) = \mu^{*}(X \cap E) + \mu^{*}(X \cap E^c) = \mu^{*}(E) + \mu^{*}(E^c).
+			\end{align}
+			Portanto, $\emptyset$ e $X$ satisfazem o critério de Carathéodory, e assim $\emptyset, X \in \mathcal{M}_{\mu^{*}}$.
+		\end{solution}
 		\part Mostre que se $E\in\mathcal{M}_{\mu^{*}}$, então $E^{c}\in\mathcal{M}_{\mu^{*}}$. Suponha que $E,F\in\mathcal{M}_{\mu^{*}}$ são disjuntos. Mostre que
 		\begin{align}
 		\mu^{*}(A)=\mu^{*}(A\cap E)+\mu^{*}(A\cap F)+\mu^{*}(A\setminus(E\cup F)).
@@ -131,14 +220,103 @@ Assim, o que falta para uma pré-medida se tornar uma medida é estar definida n
 		\begin{align}
 		\mu^{*}(E\cup F)=\mu^{*}(E)+\mu^{*}(F).
 		\end{align}
+		\begin{solution}
+			Assuma que $E \in \mathcal{M}_{\mu^{*}}$. Então, para todo conjunto de teste $A \subseteq X$, temos:
+			\begin{align}
+				\mu^{*}(A) = \mu^{*}(A \cap E) + \mu^{*}(A \cap E^c).
+			\end{align}
+			Mas como $E = (E^c)^c$, então substituindo na expressão acima, temos:
+			\begin{align}
+				\mu^{*}(A) = \mu^{*}(A \cap E^c) + \mu^{*}(A \cap (E^c)^c) 
+			\end{align}
+			Portanto, $E^c \in \mathcal{M}_{\mu^{*}}$.
+
+			Agora, suponha que $E, F \in \mathcal{M}_{\mu^{*}}$ e que $E \cap F = \emptyset$. Para qualquer conjunto de teste $A \subseteq X$, aplicando o critério de Carathéodory para $E$ e $F$, temos:
+			\begin{align}
+				\mu^{*}(A) &= \mu^{*}(A \cap E) + \mu^{*}(A \cap E^c) \\
+			\end{align}
+			Agora, aplicando o critério de Carathéodory para $F$ em $A \cap E^c$, temos:
+			\begin{align}
+				\mu^{*}(A \cap E^c) &= \mu^{*}(A \cap E^c \cap F) + \mu^{*}(A \cap E^c \cap F^c) \\
+				&= \mu^{*}(A \cap F) + \mu^{*}(A \setminus (E \cup F)).
+			\end{align}
+			Substituindo de volta, obtemos:
+			\begin{align}
+				\mu^{*}(A) &= \mu^{*}(A \cap E) + \mu^{*}(A \cap F) + \mu^{*}(A \setminus (E \cup F)).
+			\end{align}
+			Para deduzir a aditividade finita, tomemos $A = E \cup F$. Então:
+			\begin{align}
+				\mu^{*}(E \cup F) &= \mu^{*}((E \cup F) \cap E) + \mu^{*}((E \cup F) \cap F) + \mu^{*}((E \cup F) \setminus (E \cup F)) \\
+				&= \mu^{*}(E) + \mu^{*}(F) + \mu^{*}(\emptyset) \\
+				&= \mu^{*}(E) + \mu^{*}(F).
+			\end{align}
+		\end{solution}
 		\part Seja $\{E_{k}\}_{k=1}^{\infty}\subseteq\mathcal{M}_{\mu^{*}}$ uma sequência de conjuntos disjuntos. Mostre que
 		\begin{align}
 		\mu^{*}\left(\bigcup_{k=1}^{\infty}E_{k}\right)=\sum_{k=1}^{\infty}\mu^{*}(E_{k}).
 		\end{align}
+\begin{solution}
+			Primeiro, provemos por indução em $n \in \mathbb{N}$ que, para todo conjunto de teste $A \subseteq X$,
+			\begin{align}
+				\mu^{*}(A) = \sum_{k=1}^{n} \mu^{*}(A \cap E_k) + \mu^{*}\left(A \cap \bigcap_{k=1}^{n} E_k^c\right).
+			\end{align}
+			O caso $n=1$ é exatamente o critério de Carathéodory para $E_1$. Supondo a identidade válida para $n$, aplicamos o critério de Carathéodory de $E_{n+1} \in \mathcal{M}_{\mu^{*}}$ ao conjunto de teste $B_n = A \cap \bigcap_{k=1}^{n} E_k^c$. Como os conjuntos $E_k$ são dois a dois disjuntos, temos $E_{n+1} \subseteq \bigcap_{k=1}^{n} E_k^c$, donde $B_n \cap E_{n+1} = A \cap E_{n+1}$ e $B_n \cap E_{n+1}^c = A \cap \bigcap_{k=1}^{n+1} E_k^c$. Assim:
+			\begin{align}
+				\mu^{*}\left(A \cap \bigcap_{k=1}^{n} E_k^c\right) = \mu^{*}(A \cap E_{n+1}) + \mu^{*}\left(A \cap \bigcap_{k=1}^{n+1} E_k^c\right),
+			\end{align}
+			concluindo o passo indutivo.
+
+			Agora, observe que $\bigcap_{k=1}^{\infty} E_k^c \subseteq \bigcap_{k=1}^{n} E_k^c$ para todo $n \in \mathbb{N}$. Pela monotonicidade de $\mu^{*}$ (que segue da subaditividade enumerável: se $C \subseteq D$, então $D = C \cup (D \setminus C) \cup \emptyset \cup \cdots$ não ajuda sozinha sem monotonicidade; diretamente, se $C \subseteq D$, basta notar que a definição no enunciado via subaditividade implica monotonicidade ou, equivalentemente, na identidade acima $\mu^{*}\left(A \cap \bigcap_{k=1}^{n} E_k^c\right) \ge \mu^{*}\left(A \cap \bigcap_{k=1}^{\infty} E_k^c\right)$), temos para todo $n \in \mathbb{N}$:
+			\begin{align}
+				\mu^{*}(A) \geq \sum_{k=1}^{n} \mu^{*}(A \cap E_k) + \mu^{*}\left(A \cap \bigcap_{k=1}^{\infty} E_k^c\right).
+			\end{align}
+			Tomando o limite $n \to \infty$, obtemos:
+			\begin{align}
+				\mu^{*}(A) \geq \sum_{k=1}^{\infty} \mu^{*}(A \cap E_k) + \mu^{*}\left(A \cap \bigcap_{k=1}^{\infty} E_k^c\right).
+			\end{align}
+			Por outro lado, escrevendo $E = \bigcup_{k=1}^{\infty} E_k$, temos $E^c = \bigcap_{k=1}^{\infty} E_k^c$ e $A = \left(\bigcup_{k=1}^{\infty} (A \cap E_k)\right) \cup (A \cap E^c)$. Pela subaditividade enumerável de $\mu^{*}$:
+			\begin{align}
+				\mu^{*}(A) \leq \mu^{*}(A \cap E) + \mu^{*}(A \cap E^c) \leq \sum_{k=1}^{\infty} \mu^{*}(A \cap E_k) + \mu^{*}\left(A \cap \bigcap_{k=1}^{\infty} E_k^c\right).
+			\end{align}
+			Combinando as duas desigualdades, segue que, para todo $A \subseteq X$:
+			\begin{align}
+				\mu^{*}(A) = \sum_{k=1}^{\infty} \mu^{*}(A \cap E_k) + \mu^{*}\left(A \cap \bigcap_{k=1}^{\infty} E_k^c\right) = \mu^{*}(A \cap E) + \mu^{*}(A \cap E^c),
+			\end{align}
+			o que mostra tanto que $E = \bigcup_{k=1}^{\infty} E_k \in \mathcal{M}_{\mu^{*}}$ quanto, tomando $A = \bigcup_{j=1}^{\infty} E_j$ (e usando que $A \cap E_k = E_k$ pela disjunção e $A \cap E^c = \emptyset$ com $\mu^{*}(\emptyset)=0$):
+			\begin{align}
+				\mu^{*}\left(\bigcup_{k=1}^{\infty} E_k\right) = \sum_{k=1}^{\infty} \mu^{*}(E_k).
+			\end{align}
+		\end{solution}
+
 		\part Mostre que $\mathcal{M}_{\mu^{*}}$ é uma $\sigma$-álgebra. A partir disso, conclua que a restrição da medida exterior $\mu^{*}$ à $\sigma$-álgebra $\mathcal{M}_{\mu^{*}}$ é uma medida.
-		\begin{reflection}
-			O critério de Carathéodory age como um bisturi: ele remove da nossa família de conjuntos exatamente aqueles cujas fronteiras geram a "gordura" da subaditividade estrita. Tal capacidade é natural ao notar que a exigência feita pelo critério é que os conjuntos serão mensuráveis segundo Carathéodory caso ao serem divididos, as medidas de cada parte "recompõem" a medida do todo, e de mesma forma ao unir uma família enumerável destes conjuntos a aditividade é preservada.
-		\end{reflection}
+		\begin{solution}
+		Verifiquemos as propriedades de $\sigma$-álgebra para $\mathcal{M}_{\mu^{*}}$:
+			\begin{enumerate}
+				\item \textbf{$\emptyset, X \in \mathcal{M}_{\mu^{*}}$:} Já provado no item (a).
+				\item \textbf{Fechamento sob complementares:} Já provado no item (b): se $E \in \mathcal{M}_{\mu^{*}}$, então $E^c \in \mathcal{M}_{\mu^{*}}$.
+				\item \textbf{Fechamento sob uniões finitas e diferenças:} Sejam $E, F \in \mathcal{M}_{\mu^{*}}$. Primeiro mostremos que $E \cup F \in \mathcal{M}_{\mu^{*}}$. Para qualquer conjunto de teste $A \subseteq X$, aplicando o critério de Carathéodory para $E$ e depois para $F$ sobre $A \cap E^c$, temos:
+				\begin{align}
+					\mu^{*}(A) &= \mu^{*}(A \cap E) + \mu^{*}(A \cap E^c) \\
+					&= \mu^{*}(A \cap E) + \mu^{*}(A \cap E^c \cap F) + \mu^{*}(A \cap E^c \cap F^c).
+				\end{align}
+				Observe que $(A \cap (E \cup F)) \cap E = A \cap E$ e $(A \cap (E \cup F)) \cap E^c = A \cap E^c \cap F$. Como $E \in \mathcal{M}_{\mu^{*}}$, aplicando o critério de Carathéodory ao conjunto de teste $A \cap (E \cup F)$ obtemos:
+				\begin{align}
+					\mu^{*}(A \cap (E \cup F)) = \mu^{*}(A \cap E) + \mu^{*}(A \cap E^c \cap F).
+				\end{align}
+				Substituindo na identidade anterior e usando $E^c \cap F^c = (E \cup F)^c$, vem:
+				\begin{align}
+					\mu^{*}(A) = \mu^{*}(A \cap (E \cup F)) + \mu^{*}(A \cap (E \cup F)^c),
+				\end{align}
+				logo $E \cup F \in \mathcal{M}_{\mu^{*}}$. Consequentemente, $E \setminus F = E \cap F^c = (E^c \cup F)^c \in \mathcal{M}_{\mu^{*}}$, mostrando que $\mathcal{M}_{\mu^{*}}$ é uma álgebra.
+				\item \textbf{Fechamento sob uniões e interseções enumeráveis:} Seja $\{A_k\}_{k=1}^{\infty} \subseteq \mathcal{M}_{\mu^{*}}$ uma sequência qualquer. Disjuntificamos a sequência definindo $E_1 = A_1$ e, para cada $k \ge 2$,
+				\begin{align}
+					E_k = A_k \setminus \bigcup_{j=1}^{k-1} A_j.
+				\end{align}
+				Como $\mathcal{M}_{\mu^{*}}$ é fechada sob uniões finitas e diferenças, cada $E_k \in \mathcal{M}_{\mu^{*}}$. Além disso, os conjuntos $\{E_k\}_{k=1}^{\infty}$ são dois a dois disjuntos e $\bigcup_{k=1}^{\infty} E_k = \bigcup_{k=1}^{\infty} A_k$. Pelo argumento do item (c), a união enumerável disjunta $\bigcup_{k=1}^{\infty} E_k$ pertence a $\mathcal{M}_{\mu^{*}}$, logo $\bigcup_{k=1}^{\infty} A_k \in \mathcal{M}_{\mu^{*}}$. Pelas leis de De Morgan, $\bigcap_{k=1}^{\infty} A_k = \left(\bigcup_{k=1}^{\infty} A_k^c\right)^c \in \mathcal{M}_{\mu^{*}}$.
+			\end{enumerate}
+			Portanto, $\mathcal{M}_{\mu^{*}}$ é uma $\sigma$-álgebra. Finalmente, restringindo $\mu^{*}$ a $\mathcal{M}_{\mu^{*}}$, temos $\mu^{*}(\emptyset) = 0$ (por ser medida exterior), $\mu^{*}(E) \in [0,\infty]$ para todo $E \in \mathcal{M}_{\mu^{*}}$, e $\mu^{*}\left(\bigcup_{k=1}^{\infty} E_k\right) = \sum_{k=1}^{\infty} \mu^{*}(E_k)$ para toda sequência disjunta $\{E_k\}_{k=1}^{\infty} \subseteq \mathcal{M}_{\mu^{*}}$ (pelo item (c)). Assim, $\mu^{*}|_{\mathcal{M}_{\mu^{*}}}$ é uma medida.
+		\end{solution}
+
 	\end{parts}
 
 \newpage
@@ -152,24 +330,116 @@ Assim, o que falta para uma pré-medida se tornar uma medida é estar definida n
 
 	\begin{parts}
 		\part Mostre que $\mu_{0}$ é uma pré-medida, ou seja, que satisfaz as propriedades de aditividade enumerável e $\mu_{0}(\emptyset)=0$ (O domínio é pequeno o suficiente para isso funcionar?).
+		\begin{solution}
+			Primeiramente, note que a álgebra $\mathcal{A}$ é de fato pequena o suficiente para evitar conjuntos patológicos como o de Vitali: seus elementos são apenas uniões finitas de intervalos semi-abertos $[a,b)$ (admitindo também intervalos infinitos $(-\infty,b)$, $[a,\infty)$ e $(-\infty,\infty)$ para que $\mathbb{R} \in \mathcal{A}$).
+
+			Tomando o intervalo degenerado $[a,a) = \emptyset$, temos diretamente $\mu_{0}(\emptyset) = a - a = 0$. Além disso, $\mu_{0}$ está bem definida (independe da decomposição finita em intervalos disjuntos) e é finitamente aditiva sobre $\mathcal{A}$: se $E, F \in \mathcal{A}$ são disjuntos, $\mu_{0}(E \cup F) = \mu_{0}(E) + \mu_{0}(F)$, o que também implica monotonicidade de $\mu_{0}$ em $\mathcal{A}$.
+
+			Para provar a aditividade enumerável, seja $\{E_k\}_{k=1}^{\infty} \subseteq \mathcal{A}$ uma sequência de conjuntos dois a dois disjuntos cuja união $E = \bigcup_{k=1}^{\infty} E_k$ pertence a $\mathcal{A}$. Como $E \in \mathcal{A}$ é uma união finita de intervalos disjuntos, basta provar o resultado quando $E = [a,b)$ com $-\infty < a < b < \infty$ (o caso de raios infinitos segue por passagem ao limite sobre subintervalos limitados). Decompondo cada $E_k$ em sua união finita de intervalos disjuntos, podemos reindexar a coleção como uma família enumerável de intervalos semi-abertos disjuntos $\{[a_j, b_j)\}_{j=1}^{\infty}$ tais que $[a,b) = \bigsqcup_{j=1}^{\infty} [a_j, b_j)$.
+			\begin{itemize}
+				\item \textbf{Desigualdade $\sum_{j=1}^{\infty} (b_j - a_j) \le b - a$:} Para todo $N \in \mathbb{N}$, os intervalos $\{[a_j, b_j)\}_{j=1}^{N}$ são disjuntos e estão contidos em $[a,b)$. Pela aditividade finita e monotonicidade de $\mu_{0}$, $\sum_{j=1}^{N} (b_j - a_j) \le b - a$. Fazendo $N \to \infty$, segue $\sum_{j=1}^{\infty} (b_j - a_j) \le b - a$.
+				\item \textbf{Desigualdade $b - a \le \sum_{j=1}^{\infty} (b_j - a_j)$:} Fixe $\epsilon > 0$ arbitrário (com $\epsilon < b - a$). Considere o intervalo compacto $[a, b - \epsilon] \subset [a,b)$ e, para cada $j \in \mathbb{N}$, o intervalo aberto $I_j = (a_j - \epsilon 2^{-j}, b_j) \supset [a_j, b_j)$. Como $[a,b-\epsilon]$ é compacto e $[a, b - \epsilon] \subseteq \bigcup_{j=1}^{\infty} I_j$, pelo Teorema de Heine-Borel podemos encontrar uma subcobertura finita desses intervalos, isso é: existe $M \in \mathbb{N}$ tal que:
+				\begin{align}
+					[a, b - \epsilon] \subseteq \bigcup_{j=1}^{M} (a_j - \epsilon 2^{-j}, b_j).
+				\end{align}
+				Comparando os comprimentos (por indução ou subaditividade finita do comprimento de intervalos), temos:
+				\begin{align}
+					b - a - \epsilon \leq \sum_{j=1}^{M} \left(b_j - a_j + \epsilon 2^{-j}\right) \leq \sum_{j=1}^{\infty} (b_j - a_j) + \epsilon.
+				\end{align}
+				Como $\epsilon > 0$ é arbitrário, concluímos que $b - a \leq \sum_{j=1}^{\infty} (b_j - a_j)$.
+			\end{itemize}
+			Reagrupando os termos de volta nos conjuntos $E_k$, obtemos $\mu_{0}\left(\bigcup_{k=1}^{\infty} E_k\right) = \sum_{k=1}^{\infty} \mu_{0}(E_k)$, provando que $\mu_{0}$ é uma pré-medida.
+		\end{solution}
 		\part Use a pré-medida $\mu_{0}$ para construir uma função sobre todos os subconjuntos de $\mathbb{R}$:
 		\begin{align}
 		\mu^{*}(A)=\inf\left\{\sum_{k=1}^{\infty}\mu_{0}(E_{k}) : E_{k}\in\mathcal{A}, \, A\subset\bigcup_{k=1}^{\infty}E_{k}\right\}
 		\end{align}
 		Mostre que $\mu^{*}$ é uma medida exterior. (\textit{Dica: A monotonicidade e subaditividade contável de $\mu^{*}$ seguem das propriedades de $\mu_{0}$ e da definição de $\mu^{*}$ como um ínfimo.})
+		\begin{solution}
+			Verifiquemos as propriedades de medida exterior (e monotonicidade) para $\mu^{*}$:
+			\begin{enumerate}
+				\item \textbf{$\mu^{*}(\emptyset) = 0$:} Como $\emptyset \in \mathcal{A}$ e $\emptyset \subseteq \bigcup_{k=1}^{\infty} \emptyset$, a cobertura constante $E_k = \emptyset$ pertence ao conjunto admissível do ínfimo, dando $0 \leq \mu^{*}(\emptyset) \leq \sum_{k=1}^{\infty} \mu_{0}(\emptyset) = 0$.
+				\item \textbf{Monotonicidade:} Se $A \subseteq B$, toda cobertura enumerável $\{E_k\}_{k=1}^{\infty} \subseteq \mathcal{A}$ de $B$ também cobre $A$. Como o conjunto de somas sobre o qual se toma o ínfimo para $B$ está contido no conjunto correspondente para $A$, segue imediatamente que $\mu^{*}(A) \leq \mu^{*}(B)$.
+				\item \textbf{Subaditividade enumerável:} Seja $\{A_n\}_{n=1}^{\infty} \subseteq \mathcal{P}(\mathbb{R})$. Se $\sum_{n=1}^{\infty} \mu^{*}(A_n) = +\infty$, a desigualdade $\mu^{*}\left(\bigcup_{n=1}^{\infty} A_n\right) \leq \sum_{n=1}^{\infty} \mu^{*}(A_n)$ vale trivialmente. Suponha então $\sum_{n=1}^{\infty} \mu^{*}(A_n) < \infty$, de modo que $\mu^{*}(A_n) < \infty$ para todo $n \in \mathbb{N}$. Dado $\epsilon > 0$ arbitrário, pela definição de ínfimo existe, para cada $n \in \mathbb{N}$, uma sequência $\{E_{n,k}\}_{k=1}^{\infty} \subseteq \mathcal{A}$ tal que $A_n \subseteq \bigcup_{k=1}^{\infty} E_{n,k}$ e
+				\begin{align}
+					\sum_{k=1}^{\infty} \mu_{0}(E_{n,k}) \leq \mu^{*}(A_n) + \frac{\epsilon}{2^n}.
+				\end{align}
+				A família enumerável $\{E_{n,k}\}_{n,k \in \mathbb{N}} \subseteq \mathcal{A}$ cobre $\bigcup_{n=1}^{\infty} A_n$. Pela definição de $\mu^{*}$ como ínfimo e rearranjando a série dupla de termos não-negativos, temos:
+				\begin{align}
+					\mu^{*}\left(\bigcup_{n=1}^{\infty} A_n\right) \leq \sum_{n=1}^{\infty} \sum_{k=1}^{\infty} \mu_{0}(E_{n,k}) \leq \sum_{n=1}^{\infty} \left(\mu^{*}(A_n) + \frac{\epsilon}{2^n}\right) = \sum_{n=1}^{\infty} \mu^{*}(A_n) + \epsilon.
+				\end{align}
+				Como $\epsilon > 0$ é arbitrário, concluímos que $\mu^{*}\left(\bigcup_{n=1}^{\infty} A_n\right) \leq \sum_{n=1}^{\infty} \mu^{*}(A_n)$.
+			\end{enumerate}
+			Logo, $\mu^{*}$ é uma medida exterior em $\mathbb{R}$.
+		\end{solution}
 		\part Mostre que
 		\begin{align}
 		\mu^{*}(E)=\mu_{0}(E) \quad \text{para todo } E\in\mathcal{A}.
 		\end{align}
 		(\textit{Dica: A cota superior $\mu^{*}(E)\le\mu_{0}(E)$ é imediata cobrindo $E$ com ele mesmo.})
+		\begin{solution}
+			Seja $E \in \mathcal{A}$.
+			\begin{itemize}
+				\item \textbf{Desigualdade $\mu^{*}(E) \leq \mu_{0}(E)$:} Considerando a cobertura enumerável $E_1 = E$ e $E_k = \emptyset$ para $k \ge 2$ (todos em $\mathcal{A}$), temos $E \subseteq \bigcup_{k=1}^{\infty} E_k$. Pela definição de $\mu^{*}$ como ínfimo:
+				\begin{align}
+					\mu^{*}(E) \leq \mu_{0}(E) + \sum_{k=2}^{\infty} \mu_{0}(\emptyset) = \mu_{0}(E).
+				\end{align}
+				\item \textbf{Desigualdade $\mu_{0}(E) \leq \mu^{*}(E)$:} Seja $\{E_k\}_{k=1}^{\infty} \subseteq \mathcal{A}$ uma cobertura qualquer de $E$, isto é, $E \subseteq \bigcup_{k=1}^{\infty} E_k$. Definimos uma sequência disjunta $\{F_k\}_{k=1}^{\infty} \subseteq \mathcal{A}$ tomando:
+				\begin{align}
+					F_1 = E \cap E_1 \quad \text{e} \quad F_k = (E \cap E_k) \setminus \bigcup_{j=1}^{k-1} E_j \quad \text{para } k \ge 2.
+				\end{align}
+				Como $\mathcal{A}$ é uma álgebra, cada $F_k \in \mathcal{A}$. Além disso, os conjuntos $F_k$ são dois a dois disjuntos, satisfazem $F_k \subseteq E_k$ para todo $k$ e sua união é $\bigcup_{k=1}^{\infty} F_k = E \cap \bigcup_{k=1}^{\infty} E_k = E \in \mathcal{A}$. Como $\mu_{0}$ é uma pré-medida em $\mathcal{A}$ (e portanto aditiva enumerável quando a união está em $\mathcal{A}$, além de monótona em $\mathcal{A}$), obtemos:
+				\begin{align}
+					\mu_{0}(E) = \mu_{0}\left(\bigcup_{k=1}^{\infty} F_k\right) = \sum_{k=1}^{\infty} \mu_{0}(F_k) \leq \sum_{k=1}^{\infty} \mu_{0}(E_k).
+				\end{align}
+				Tomando o ínfimo sobre todas as coberturas $\{E_k\}_{k=1}^{\infty} \subseteq \mathcal{A}$ de $E$, segue que $\mu_{0}(E) \leq \mu^{*}(E)$.
+			\end{itemize}
+			Combinando ambas as desigualdades, concluímos que $\mu^{*}(E) = \mu_{0}(E)$ para todo $E \in \mathcal{A}$.
+		\end{solution}
 		\part Mostre que a restrição da medida exterior $\mu^{*}$ à $\sigma$-álgebra $\mathcal{M}_{\mu^{*}}$ é uma medida que estende a pré-medida $\mu_{0}$.
-		\begin{reflection}
-			Perceba o que fizemos neste último exercício: começamos com uma pré-medida $\mu_{0}$ definida sobre uma álgebra de conjuntos $\mathcal{A}$, e construímos uma medida exterior $\mu^{*}$ que estende $\mu_{0}$ a todos os subconjuntos de $X$. Em seguida, aplicamos o critério de Carathéodory para identificar a $\sigma$-álgebra $\mathcal{M}_{\mu^{*}}$ de conjuntos mensuráveis, sobre a qual a medida exterior se comporta como uma verdadeira medida. Assim, conseguimos estender a pré-medida inicial para uma medida completa sobre uma $\sigma$-álgebra, preservando as propriedades desejadas. Esse é o conteúdo do Teorema de Extensão de Carathéodory, que garante que qualquer pré-medida pode ser estendida a uma medida completa sobre uma $\sigma$-álgebra através de uma extensão para uma medida externa.
-		\end{reflection}
+		\begin{solution}
+			Pela Questão 2(d), sabemos que a família $\mathcal{M}_{\mu^{*}}$ dos conjuntos $\mu^{*}$-mensuráveis é uma $\sigma$-álgebra e que a restrição $\mu = \mu^{*}|_{\mathcal{M}_{\mu^{*}}}$ é uma medida. Resta apenas mostrar que $\mathcal{A} \subseteq \mathcal{M}_{\mu^{*}}$, pois, pelo item (c), $\mu^{*}(E) = \mu_{0}(E)$ para todo $E \in \mathcal{A}$.
+
+			Seja $E \in \mathcal{A}$ e seja $A \subseteq \mathbb{R}$ um conjunto de teste arbitrário. Pela subaditividade de $\mu^{*}$, já temos $\mu^{*}(A) \leq \mu^{*}(A \cap E) + \mu^{*}(A \cap E^c)$. Para provar a desigualdade oposta, podemos supor $\mu^{*}(A) < \infty$ (caso contrário é trivial). Dado $\epsilon > 0$, pela definição de $\mu^{*}(A)$ existe uma sequência $\{E_k\}_{k=1}^{\infty} \subseteq \mathcal{A}$ tal que $A \subseteq \bigcup_{k=1}^{\infty} E_k$ e
+			\begin{align}
+				\sum_{k=1}^{\infty} \mu_{0}(E_k) \leq \mu^{*}(A) + \epsilon.
+			\end{align}
+			Para cada $k \in \mathbb{N}$, como $E_k, E \in \mathcal{A}$ e $\mathcal{A}$ é uma álgebra, os conjuntos disjuntos $E_k \cap E$ e $E_k \cap E^c$ pertencem a $\mathcal{A}$ e satisfazem $E_k = (E_k \cap E) \cup (E_k \cap E^c)$. Pela aditividade finita da pré-medida $\mu_{0}$ em $\mathcal{A}$, temos:
+			\begin{align}
+				\mu_{0}(E_k) = \mu_{0}(E_k \cap E) + \mu_{0}(E_k \cap E^c).
+			\end{align}
+			Além disso, $A \cap E \subseteq \bigcup_{k=1}^{\infty} (E_k \cap E)$ e $A \cap E^c \subseteq \bigcup_{k=1}^{\infty} (E_k \cap E^c)$ são coberturas por elementos de $\mathcal{A}$. Logo, pela definição de $\mu^{*}$ como ínfimo:
+			\begin{align}
+				\mu^{*}(A \cap E) + \mu^{*}(A \cap E^c) &\leq \sum_{k=1}^{\infty} \mu_{0}(E_k \cap E) + \sum_{k=1}^{\infty} \mu_{0}(E_k \cap E^c) \\
+				&= \sum_{k=1}^{\infty} \mu_{0}(E_k) \leq \mu^{*}(A) + \epsilon.
+			\end{align}
+			Como $\epsilon > 0$ é arbitrário, obtemos $\mu^{*}(A \cap E) + \mu^{*}(A \cap E^c) \leq \mu^{*}(A)$, e portanto $\mu^{*}(A) = \mu^{*}(A \cap E) + \mu^{*}(A \cap E^c)$. Assim, $E \in \mathcal{M}_{\mu^{*}}$ para todo $E \in \mathcal{A}$, ou seja, $\mathcal{A} \subseteq \mathcal{M}_{\mu^{*}}$. Como $\mu^{*}|_{\mathcal{A}} = \mu_{0}$ pelo item (c), a medida $\mu^{*}|_{\mathcal{M}_{\mu^{*}}}$ estende $\mu_{0}$.
+		\end{solution}
 	\end{parts}
 
 	\titledquestion{Quasi-equivalência de funções mensuráveis}[1]
 		Seja $(X, \mathcal{M}, \mu)$ um espaço de medida completo e $f,g:X\rightarrow\mathbb{R}$ funções de $X$ nos reais. Prove que se $f=g$ $\mu$-quase em todo lugar, então $f$ é mensurável se, e somente se, $g$ é mensurável.
+		\begin{solution}
+			Como a hipótese $f = g$ $\mu$-quase em todo lugar ($\mu$-q.t.p.) é simétrica em $f$ e $g$, basta provar uma das implicações: suponhamos que $f$ é $\mathcal{M}$-mensurável e mostremos que $g$ também é $\mathcal{M}$-mensurável.
+
+			Por definição de igualdade $\mu$-q.t.p., o conjunto excepcional
+			\begin{align}
+				N = \{x \in X : f(x) \neq g(x)\}
+			\end{align}
+			está contido em algum conjunto $E \in \mathcal{M}$ tal que $\mu(E) = 0$ (e, pela completude do espaço $(X, \mathcal{M}, \mu)$, todo subconjunto de $E$ pertence a $\mathcal{M}$ e tem medida nula; em particular, $N \in \mathcal{M}$ com $\mu(N) = 0$).
+
+			Para provar que $g$ é mensurável, tomemos um número real arbitrário $a \in \mathbb{R}$ e consideremos o conjunto de subnível $g^{-1}((-\infty, a)) = \{x \in X : g(x) < a\}$. Particionando $X$ em $N$ e $N^c = \{x \in X : f(x) = g(x)\}$, podemos escrever:
+			\begin{align}
+				\{x \in X : g(x) < a\} &= \bigl(\{x \in X : g(x) < a\} \cap N^c\bigr) \cup \bigl(\{x \in X : g(x) < a\} \cap N\bigr) \\
+				&= \bigl(\{x \in X : f(x) < a\} \cap N^c\bigr) \cup \bigl(\{x \in X : g(x) < a\} \cap N\bigr).
+			\end{align}
+			Analisemos cada parcela da união:
+			\begin{enumerate}
+				\item Como $f$ é mensurável, $\{x \in X : f(x) < a\} \in \mathcal{M}$. Como $N \in \mathcal{M}$, temos $N^c \in \mathcal{M}$, logo $\{x \in X : f(x) < a\} \cap N^c \in \mathcal{M}$.
+				\item Como $\{x \in X : g(x) < a\} \cap N \subseteq N \subseteq E$ e $\mu(E) = 0$, a completude de $(X, \mathcal{M}, \mu)$ garante que $\{x \in X : g(x) < a\} \cap N \in \mathcal{M}$.
+			\end{enumerate}
+			Sendo $\mathcal{M}$ uma $\sigma$-álgebra, a união desses dois conjuntos mensuráveis pertence a $\mathcal{M}$, ou seja, $g^{-1}((-\infty, a)) \in \mathcal{M}$ para todo $a \in \mathbb{R}$. Como os intervalos da forma $(-\infty, a)$ geram a $\sigma$-álgebra de Borel $\mathcal{B}(\mathbb{R})$, concluímos que $g$ é $\mathcal{M}$-mensurável. Por simetria, se $g$ é mensurável, então $f$ também é mensurável.
+		\end{solution}
 	\end{questions}
 \end{document}
 ```[cite: 1, 2, 3, 4, 5]
